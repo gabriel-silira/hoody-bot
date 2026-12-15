@@ -2,13 +2,13 @@
 
 O Hoody é um bot brasileiro para Discord. Com ele, você pode ouvir música com a galera, rolar dados, pedir uma piada e moderar seu servidor.
 
-**Versão:** `2.5`
+**Versão:** `2.5.1`
 
 <p align="center">
   <img src="bot/images/Banner%26Avatar.png" alt="Banner do Hoody Bot" width="720">
 </p>
 
-[Adicionar ao Discord](https://discord.com/oauth2/authorize?client_id=1446697773284987015&permissions=268435456&integration_type=0&scope=bot) · [Site oficial](https://hoodybot.vercel.app) · [Buscar comandos](https://hoodybot.vercel.app/comandos.html)
+[➕ Adicionar ao Discord](https://discord.com/oauth2/authorize?client_id=1446697773284987015&permissions=268435456&integration_type=0&scope=bot) · [🌐 Site oficial](https://hoodybot.vercel.app) · [🔍 Buscar comandos](https://hoodybot.vercel.app/comandos.html)
 
 ## 📘 Por onde começar
 

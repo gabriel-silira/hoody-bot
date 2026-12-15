@@ -11,7 +11,7 @@ from discord import ui
 import dados
 from paineis import AMARELO, AZUL, SEM_MENCOES, VERDE, VERMELHO, Painel, aviso, texto
 
-SITE = "https://gabriel-silira.github.io/hoody-bot/site/"
+SITE = "https://hoodybot.vercel.app/"
 GITHUB = "https://github.com/gabriel-silira"
 IMAGENS = Path(__file__).resolve().parent / "images"
 ICONES = {"github": "💻", "instagram": "📷"}
