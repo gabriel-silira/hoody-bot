@@ -225,6 +225,15 @@
   line-height: 1.45;
 }
 
+.command-example > code {
+  display: block;
+  font: inherit;
+}
+
+.command-example > code + code {
+  margin-top: var(--space-2);
+}
+
 .no-results {
   padding: var(--space-12) var(--space-6);
   text-align: center;
