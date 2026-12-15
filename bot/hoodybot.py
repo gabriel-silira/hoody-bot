@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 import random
 from piadas import piadas_p
 from infos import infos_b
+import musica
 
 load_dotenv()
 
@@ -19,17 +20,18 @@ intents.members = True
 
 bot = commands.Bot(command_prefix="/", intents=intents, help_command=None)
 
+for comando in (musica.join, musica.music, musica.leave):
+    bot.tree.add_command(comando)
+bot.add_listener(musica.on_voice_state_update)
+bot.add_listener(musica.on_guild_remove)
+
 @bot.event
 async def on_ready():
     SCommands = await bot.tree.sync()
     print(f"Hoody online como {bot.user}")
     print(f"{len(SCommands)} comandos sincronizados")
 
-    codigo = input("caso queira ver os comandos sincronizados digite a senha: ")
-    if codigo == "slr":
-
-        for commands in SCommands:
-            print(f"Comando sincronizado - /{commands.name}")
+    print(f"Voz · discord.py {discord.__version__} · davey {musica.DAVEY}")
 
 # comandos de moderação
 @bot.tree.command(description="Comando de Banimento")
@@ -272,8 +274,20 @@ async def help(interact:discord.Interaction):
         color=discord.Color.blue()
     )
 
-    await interact.response.send_message(embeds=[embedm, embedd, embedi])
+    embedmusica = discord.Embed(
+        title="Comandos de Música",
+        description=(
+            "**/join** · Entra no seu canal de voz.\n"
+            "**/music** · Escolha um campo por pedido.\n"
+            "`/music song:nome da música` · Nome, vídeo do YouTube ou faixa do Spotify.\n"
+            "`/music file:arquivo de áudio` · Anexe um MP3, OGG, WAV, M4A ou FLAC.\n"
+            "`/music playlist:<link da playlist>` · Até 100 músicas de uma lista pública do YouTube ou Spotify.\n"
+            "**/leave** · Para a música, limpa a fila e sai do canal."
+        ),
+        color=discord.Color.blue()
+    )
 
-# comandos de música
+    await interact.response.send_message(embeds=[embedm, embedd, embedmusica, embedi])
 
-bot.run(TOKEN)
+if __name__ == "__main__":
+    bot.run(TOKEN)

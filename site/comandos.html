@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description"
-        content="Consulte os 18 comandos de moderação, entretenimento e informações disponíveis no Hoody Bot para Discord.">
+        content="Consulte os 21 comandos de moderação, música, entretenimento e informações disponíveis no Hoody Bot para Discord.">
     <meta name="theme-color" content="#050b18">
     <title>Comandos do Hoody Bot — Guia e exemplos</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,11 +73,12 @@
                             autocomplete="off" aria-describedby="search-status">
                         <button class="search-clear" type="button" hidden>Limpar</button>
                     </div>
-                    <p class="search-status" id="search-status" aria-live="polite">18 comandos disponíveis</p>
+                    <p class="search-status" id="search-status" aria-live="polite">21 comandos disponíveis</p>
                 </div>
 
                 <nav class="category-nav" aria-label="Categorias de comandos">
                     <a href="#moderacao"><strong>4</strong> Moderação</a>
+                    <a href="#musica"><strong>3</strong> Música</a>
                     <a href="#diversao"><strong>6</strong> Entretenimento</a>
                     <a href="#informacoes"><strong>8</strong> Informações</a>
                 </nav>
@@ -110,6 +111,30 @@
                         <h3><code>/timeout</code></h3>
                         <p>Aplica um timeout por minutos. Use <code>0</code> para remover.</p>
                         <code class="command-example">/timeout @usuário 10 motivo</code>
+                    </article>
+                </div>
+            </section>
+
+            <section class="command-category" id="musica" aria-labelledby="musica-title">
+                <div class="category-heading">
+                    <h2 id="musica-title">Música</h2>
+                    <p>Quem está no mesmo canal pode pausar, retomar, repetir, trocar de faixa e saltar 10 segundos.</p>
+                </div>
+                <div class="command-grid">
+                    <article class="command-card">
+                        <h3><code>/join</code></h3>
+                        <p>Conecta o Hoody ao seu canal de voz.</p>
+                        <code class="command-example">/join</code>
+                    </article>
+                    <article class="command-card">
+                        <h3><code>/music</code></h3>
+                        <p>Toca por nome, link ou anexo e importa as primeiras 100 músicas de listas públicas do YouTube e Spotify. O áudio das faixas do Spotify vem do YouTube.</p>
+                        <code class="command-example">/music playlist:link</code>
+                    </article>
+                    <article class="command-card">
+                        <h3><code>/leave</code></h3>
+                        <p>Encerra a reprodução, limpa a fila e sai do canal de voz.</p>
+                        <code class="command-example">/leave</code>
                     </article>
                 </div>
             </section>

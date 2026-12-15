@@ -1,0 +1,10 @@
+discord.py[voice]==2.7.1
+# O discord.py 2.7.1 não aplica as transições explícitas exigidas pelo davey 0.2.
+# https://github.com/Rapptz/discord.py/issues/10549
+davey==0.1.7
+aiohttp>=3.14,<4
+python-dotenv>=1.0,<2
+yt-dlp[default]>=2026.3.17
+imageio-ffmpeg>=0.6,<1
+mutagen>=1.47,<2
+Pillow>=11,<14

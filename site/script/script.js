@@ -78,7 +78,7 @@ function filterCommands() {
   if (searchClear) searchClear.hidden = !query;
   searchStatus.textContent = query
     ? `${visibleCount} ${visibleCount === 1 ? "comando encontrado" : "comandos encontrados"}`
-    : "18 comandos disponíveis";
+    : `${commandCards.length} comandos disponíveis`;
 }
 
 function clearSearch() {
