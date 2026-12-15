@@ -19,11 +19,11 @@ No site é possível conhecer o bot, consultar seus 21 comandos e acessar o flux
 ## ✨ Funcionalidades
 
 - **Comandos de barra:** interação pelo menu de comandos do Discord.
-- **Moderação:** banimento, desbanimento, expulsão e timeout.
+- **Moderação** com banimento, desbanimento, expulsão e timeout.
 - **Entretenimento:** saudação, cara ou coroa, dados e piadas aleatórias.
 - **Informações:** ajuda, latência, data, hora e dados do bot.
 - **Música** com listas do YouTube e Spotify, anexos de áudio e fila por servidor.
-- **Respostas em embeds:** retorno visual para ações de moderação.
+- **Components V2** nos 21 comandos de barra, com painéis de ajuda, música, moderação, entretenimento e informações.
 - **Site responsivo:** páginas de apresentação e comandos adaptadas para desktop, tablet e celular.
 - **Busca de comandos:** filtro por nome, descrição ou categoria diretamente no site.
 
@@ -33,12 +33,14 @@ No site é possível conhecer o bot, consultar seus 21 comandos e acessar o flux
 
 | Comando    | Descrição                                          | Exemplo                       |
 | ---------- | -------------------------------------------------- | ----------------------------- |
-| `/ban`     | Bane um membro e registra o motivo informado.      | `/ban @usuário motivo`        |
-| `/unban`   | Remove o banimento de um usuário.                  | `/unban @usuário motivo`      |
-| `/kick`    | Expulsa um membro sem aplicar banimento.           | `/kick @usuário motivo`       |
-| `/timeout` | Aplica um timeout por minutos ou o remove com `0`. | `/timeout @usuário 10 motivo` |
+| `/ban`     | Bane um membro e registra o motivo informado.      | `/ban member:@usuário reason:ameaças` |
+| `/unban`   | Remove o banimento de um usuário.                  | `/unban user:@usuário reason:recurso aceito`      |
+| `/kick`    | Expulsa um membro sem aplicar banimento.           | `/kick member:@usuário reason:ofensas`       |
+| `/timeout` | Aplica um timeout ou o remove com `minutes:0`. | `/timeout member:@usuário minutes:10 reason:ofensas` |
 
 Os comandos de moderação verificam as permissões correspondentes do membro que executa a ação. O cargo do Hoody também precisa estar acima do cargo do membro moderado e possuir as permissões necessárias.
+
+O Hoody pede confirmação privada para `/ban`, `/unban`, `/kick` e `/timeout`. Só quem fez o pedido pode confirmar ou cancelar em até 60 segundos. Se a ação for concluída, o bot publica o resultado e o motivo no canal. O banimento apaga as mensagens do membro das últimas 24 horas. O timeout pode durar até 40.320 minutos (28 dias).
 
 ## 🎧 Comandos de música
 
@@ -76,24 +78,36 @@ O `/join` confirma a conexão após verificar se a sessão de áudio está pront
 | Comando   | Descrição                                                    |
 | --------- | ------------------------------------------------------------ |
 | `/hoody`  | Envia uma saudação usando o nome de quem executou o comando. |
-| `/moeda`  | Sorteia entre cara e coroa.                                  |
+| `/coinflip`  | Sorteia entre cara e coroa.                                  |
 | `/d6`     | Rola um dado de seis lados.                                  |
 | `/d20`    | Rola um dado de vinte lados.                                 |
 | `/d100`   | Rola um dado de cem lados.                                   |
-| `/piadas` | Escolhe uma piada aleatória da coleção do Hoody.             |
+| `/piadas` | **Exclusivo do Hoody** · Conta uma piada aleatória da nossa coleção. |
+
+O `/coinflip` sorteia uma das duas animações da moeda do Hoody. A cara mostra o capuz e o rosto. A coroa traz as espadas cruzadas.
+
+Nos dados, o giro termina com o número sorteado em prata no centro da face. No `/d6`, cada número tem um ângulo final diferente. O `/d20` e o `/d100` usam um modelo de animação por dado e aplicam os números a cada jogada.
+
+Os dados e a moeda mostram o número da jogada, mesmo quando o resultado se repete. Sem a permissão **Anexar arquivos**, o Hoody mostra o resultado em texto.
+
+Quem usou o comando pode jogar de novo, rolar o dado ou pedir outra piada na mesma mensagem. Os botões de interação ficam disponíveis por cinco minutos de inatividade. Os links continuam disponíveis.
 
 ## ℹ️ Comandos de informação
 
 | Comando       | Descrição                                                              |
 | ------------- | ---------------------------------------------------------------------- |
-| `/help`       | Mostra a central de ajuda com os comandos separados por categoria.     |
-| `/dev`        | Mostra quem criou o Hoody Bot.                                         |
+| `/help`       | Lista os comandos por categoria. O botão **Detalhes** abre as instruções em privado. |
+| `/dev`        | Mostra o desenvolvedor e os links do GitHub e do Instagram.            |
 | `/site`       | Envia o endereço do site do projeto.                                   |
-| `/servidores` | Mostra em quantos servidores o bot está presente.                      |
-| `/infos`      | Envia uma informação aleatória sobre o Hoody.                          |
+| `/servers` | Mostra em quantos servidores o bot está presente.                      |
+| `/info`      | Envia uma informação aleatória sobre o Hoody.                          |
 | `/ping`       | Mostra a latência atual do bot em milissegundos.                       |
-| `/data`       | Mostra a data configurada no ambiente em que o bot está executando.    |
-| `/hora`       | Mostra o horário configurado no ambiente em que o bot está executando. |
+| `/date`       | Mostra a data e o dia da semana em Brasília.                           |
+| `/time`       | Atualiza o horário de Brasília na mesma mensagem por cinco minutos.    |
+
+O relógio tenta atualizar a cada segundo. Cada canal pode ter um relógio ativo por vez. Ao terminar, o painel mostra o último horário registrado e a indicação **Concluído**.
+
+Os símbolos do GitHub e do Instagram usam os glifos de [Font Awesome Free 6.7.2 Brands](https://github.com/FortAwesome/Font-Awesome/tree/6.7.2), da Fonticons, Inc., com cores e fundos adaptados. [Licença do Font Awesome](https://fontawesome.com/license/free). Ao iniciar, o Hoody reutiliza os emojis da aplicação ou cria os dois ícones quando faltam.
 
 ### Resumo
 
@@ -127,9 +141,9 @@ O `/join` confirma a conexão após verificar se a sessão de áudio está pront
 
 - Python 3.12 e Node.js 22 ou superior no PATH para a extração do YouTube.
 - O bot usa o FFmpeg do sistema ou o binário incluído pelo `imageio-ffmpeg` nas plataformas compatíveis.
-- Para a música, conceda ao Hoody as permissões de ver o canal, enviar mensagens, conectar e falar.
 - Uma aplicação e um bot configurados no [Discord Developer Portal](https://discord.com/developers/applications).
-- Intents e permissões adequados aos comandos que serão utilizados.
+- Ative os intents de membros, presenças e conteúdo de mensagens no Developer Portal para a configuração atual.
+- Conceda ao Hoody as permissões de ver o canal, enviar mensagens, conectar e falar. Para moderação, confira as permissões de banir, expulsar e moderar membros e a posição do cargo do Hoody.
 
 ### Instalação
 
@@ -158,13 +172,19 @@ O `/join` confirma a conexão após verificar se a sessão de áudio está pront
    python -m pip install -r bot/requirements.txt
    ```
 
-4. Crie um arquivo `.env` na raiz do projeto:
+4. Crie um arquivo `bot/.env`:
 
    ```env
    TOKEN=seu_token_do_discord
    ```
 
-5. Inicie o bot:
+5. Execute os testes locais sem conexão ao Discord.
+
+   ```bash
+   python -m unittest discover -s bot -v
+   ```
+
+6. Inicie o bot para sincronizar os comandos no Discord.
 
    ```bash
    python bot/hoodybot.py
@@ -181,11 +201,16 @@ hoody-bot/
 ├── bot/
 │   ├── images/
 │   │   ├── Avatar.png
-│   │   └── Banner&Avatar.png
+│   │   ├── Banner&Avatar.png
+│   │   ├── github.png
+│   │   └── instagram.png
 │   ├── audio.py
+│   ├── cartoes.py
+│   ├── moderacao.py
 │   ├── musica.py
 │   ├── playlists.py
 │   ├── paineis.py
+│   ├── relogio.py
 │   ├── requirements.txt
 │   ├── test_hoody.py
 │   ├── hoodybot.py
@@ -207,7 +232,7 @@ hoody-bot/
 ### Organização dos arquivos
 
 - **`bot/hoodybot.py`** — inicialização do bot e definição dos comandos.
-- **`bot/infos.py`** — informações aleatórias utilizadas pelo comando `/infos`.
+- **`bot/infos.py`** — informações aleatórias utilizadas pelo comando `/info`.
 - **`bot/piadas.py`** — coleção utilizada pelo comando `/piadas`.
 - **`site/index.html`** — página inicial e apresentação do Hoody.
 - **`site/comandos.html`** — catálogo pesquisável dos 21 comandos.

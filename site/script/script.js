@@ -48,6 +48,10 @@ const noResults = document.querySelector(".no-results");
 const noResultsClear = noResults?.querySelector("button");
 const commandCards = [...document.querySelectorAll(".command-card")];
 const commandCategories = [...document.querySelectorAll(".command-category")];
+const commandTexts = commandCards.map((card) => {
+  const category = card.closest(".command-category").querySelector("h2").textContent;
+  return normalizeText(`${category} ${card.textContent}`);
+});
 
 function normalizeText(value) {
   return value
@@ -63,8 +67,8 @@ function filterCommands() {
   const query = normalizeText(searchInput.value);
   let visibleCount = 0;
 
-  commandCards.forEach((card) => {
-    const matches = !query || normalizeText(card.textContent).includes(query);
+  commandCards.forEach((card, index) => {
+    const matches = !query || commandTexts[index].includes(query);
     card.hidden = !matches;
     if (matches) visibleCount += 1;
   });

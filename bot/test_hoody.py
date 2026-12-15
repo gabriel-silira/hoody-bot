@@ -3,6 +3,7 @@ import json
 import subprocess
 import unittest
 from array import array
+from datetime import datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace as Dados
 from unittest.mock import AsyncMock, Mock, patch
@@ -12,9 +13,14 @@ import imageio_ffmpeg
 from discord.http import handle_message_parameters
 from PIL import Image
 
+import cartoes
+import dados
 import hoodybot
+import moderacao
 import musica
 import playlists
+import relogio
+from paineis import AMARELO, AZUL, VERDE, VERMELHO
 from audio import Audio, ErroMusica, Faixa, buscar, consulta, dados_spotify, do_anexo, link_spotify
 
 
@@ -23,6 +29,8 @@ def interacao(guild, usuario):
     canal.send = AsyncMock(return_value=Dados(channel=canal, edit=AsyncMock(), jump_url="https://discord.com/"))
     return Dados(
         guild=guild, user=usuario,
+        channel_id=123, client=Dados(application_id=1000, guilds=[guild], latency=0.042,
+                                     user=Dados(display_avatar=Dados(url="https://cdn.discordapp.com/avatar.png"))),
         response=Dados(send_message=AsyncMock(), defer=AsyncMock(), edit_message=AsyncMock(), is_done=lambda: False),
         edit_original_response=AsyncMock(), followup=Dados(send=AsyncMock()),
         channel=canal,
@@ -45,10 +53,27 @@ class Comandos(unittest.TestCase):
 
     def test_registro(self):
         tree = hoodybot.bot.tree
-        for nome in ("music", "join", "leave"):
-            self.assertFalse(tree.get_command(nome).to_dict(tree)["dm_permission"])
-        opcoes = tree.get_command("music").to_dict(tree)["options"]
-        self.assertEqual([o["name"] for o in opcoes], ["song", "file", "playlist"])
+        comandos = {c.name: c.to_dict(tree) for c in tree.get_commands()}
+        self.assertEqual(set(comandos), {
+            "ban", "unban", "kick", "timeout", "join", "music", "leave",
+            "hoody", "coinflip", "d6", "d20", "d100", "piadas", "help", "site", "dev",
+            "servers", "info", "ping", "date", "time",
+        })
+        campos = {
+            "ban": ["member", "reason"],
+            "unban": ["user", "reason"],
+            "kick": ["member", "reason"],
+            "timeout": ["member", "minutes", "reason"],
+            "music": ["song", "file", "playlist"],
+        }
+        for nome, opcoes in campos.items():
+            self.assertEqual([o["name"] for o in comandos[nome]["options"]], opcoes)
+        self.assertEqual(comandos["unban"]["options"][1]["description"], "Motivo do desbanimento")
+        self.assertEqual(comandos["ban"]["options"][1]["description"], "Motivo do banimento")
+        for nome in ("music", "join", "leave", "timeout", "ban", "unban", "kick"):
+            self.assertFalse(comandos[nome]["dm_permission"])
+        tempo = comandos["timeout"]["options"][1]
+        self.assertEqual((tempo["min_value"], tempo["max_value"]), (0, 40320))
 
     def test_origens(self):
         self.assertEqual(consulta("lofi"), "ytsearch1:lofi")
@@ -56,6 +81,333 @@ class Comandos(unittest.TestCase):
         for url in ("https://example.org", "file:///audio", "https://youtube.com/playlist?list=abc"):
             with self.assertRaises(ErroMusica):
                 consulta(url)
+
+
+class Interface(unittest.IsolatedAsyncioTestCase):
+    async def test_ajuda_cobre_todos_os_comandos(self):
+        i = interacao(Dados(), Dados())
+        await hoodybot.ajuda.callback(i)
+        resposta = i.response.send_message.await_args.kwargs
+        self.assertFalse(resposta.get("ephemeral", False))
+        dados = handle_message_parameters(**resposta).payload
+        self.assertTrue(dados["flags"] & 32768)
+        self.assertNotIn("embeds", dados)
+        partes = dados["components"][0]["components"]
+        self.assertIn("21 comandos", partes[0]["content"])
+        secoes = [parte for parte in partes if parte["type"] == 9]
+        self.assertEqual(len(secoes), 4)
+        resumo = "\n".join(secao["components"][0]["content"] for secao in secoes)
+        self.assertNotIn(".piada", resumo)
+        detalhes = []
+        for secao, categoria in zip(secoes, ("Moderação", "Entretenimento", "Música", "Informações")):
+            self.assertIn(categoria, secao["components"][0]["content"])
+            self.assertEqual(secao["accessory"]["label"], "Detalhes")
+            clique = interacao(i.guild, Dados())
+            botao = next(item for item in resposta["view"].walk_children()
+                         if isinstance(item, discord.ui.Button) and item.custom_id == secao["accessory"]["custom_id"])
+            await botao.callback(clique)
+            privado = clique.response.send_message.await_args.kwargs
+            self.assertTrue(privado["ephemeral"])
+            self.assertIn(categoria, privado["view"].cabecalho.content)
+            detalhes.extend(item.content for item in privado["view"].walk_children()
+                            if isinstance(item, discord.ui.TextDisplay))
+        ajuda = "\n".join(detalhes)
+        for comando in hoodybot.bot.tree.get_commands():
+            self.assertEqual(resumo.count(f"`/{comando.name}`"), 1)
+            self.assertEqual(ajuda.count(f"**/{comando.name}**"), 1)
+        self.assertIn("/unban user:", ajuda)
+        self.assertIn("/timeout member:@usuário minutes:5 reason:", ajuda)
+        self.assertIn("Para remover um timeout, use `minutes:0`.", ajuda)
+        self.assertIn("**/piadas** · Exclusivo do Hoody", ajuda)
+        self.assertNotIn(".piada", ajuda)
+
+    async def test_ajuda_music_explica_os_tres_campos_antes_de_leave(self):
+        texto = hoodybot.detalhes_ajuda("musica").cabecalho.content
+        inicio = texto.index("**/music**")
+        trecho = texto[inicio:texto.index("**/leave**", inicio)]
+        self.assertIn("um campo por pedido", trecho)
+        self.assertIn("`/music song:nome da música`", trecho)
+        self.assertIn("`/music file:arquivo de áudio`", trecho)
+        for campo, instrucao in [
+            ("song", "nome da música"),
+            ("file", "Anexe um arquivo de áudio"),
+            ("playlist", "lista pública do YouTube ou Spotify"),
+        ]:
+            self.assertIn(f"`{campo}`", trecho)
+            self.assertIn(instrucao, trecho)
+            self.assertIn(f"`/music {campo}:", trecho)
+        self.assertIn("100 músicas", trecho)
+
+    async def test_ajuda_aceita_cliques_de_mensagens_anteriores_ao_reinicio(self):
+        from discord.ui.view import ViewStore
+
+        mensagem = hoodybot.central_ajuda(timeout=300)
+        botao = next(item for item in mensagem.walk_children() if isinstance(item, discord.ui.Button))
+        registro = ViewStore(Mock())
+        persistente = hoodybot.central_ajuda()
+        self.assertTrue(persistente.is_persistent())
+        registro.add_view(persistente)
+        clique = interacao(Dados(), Dados())
+        clique.message = Dados(id=100)
+        clique.data = {"custom_id": botao.custom_id, "component_type": 2}
+        tarefas = []
+        with patch.object(registro, "add_task", side_effect=tarefas.append):
+            registro.dispatch_view(2, botao.custom_id, clique)
+            self.assertEqual(len(tarefas), 1)
+            await tarefas[0]
+        self.assertTrue(clique.response.send_message.await_args.kwargs["ephemeral"])
+
+    async def test_piadas_usa_a_colecao_original(self):
+        i = interacao(Dados(), Dados(id=1))
+        comando = hoodybot.bot.tree.get_command("piadas")
+        await comando.callback(i)
+        i.response.send_message.assert_awaited_once()
+        painel = i.response.send_message.await_args.kwargs["view"]
+        piada = painel.cabecalho.content.split("\n", 1)[1]
+        self.assertIn(piada, hoodybot.piadas_p)
+        await painel.botao.callback(i)
+        outra = painel.cabecalho.content.split("\n", 1)[1]
+        self.assertNotEqual(outra, piada)
+        self.assertIn(outra, hoodybot.piadas_p)
+
+    async def test_comando_de_texto_oculto(self):
+        bot = hoodybot.bot
+        comando = bot.get_command("piada")
+        self.assertEqual(bot.command_prefix, ".")
+        self.assertTrue(comando.hidden)
+        self.assertIsNone(bot.tree.get_command("piada"))
+        ctx = Dados(send=AsyncMock())
+        await comando.callback(ctx)
+        ctx.send.assert_awaited_once_with("carrascosa")
+
+    async def test_data_brasileira(self):
+        i = interacao(Dados(), Dados())
+        with patch("relogio.agora", return_value=datetime(2026, 12, 15, tzinfo=relogio.BRASILIA)):
+            await hoodybot.data.callback(i)
+        texto = i.response.send_message.await_args.kwargs["view"].cabecalho.content
+        self.assertIn("15/12/2026", texto)
+        self.assertIn("Terça-feira, 15 de dezembro de 2026.", texto)
+
+
+class Cartoes(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.i = interacao(Dados(), Dados(id=1, display_name="Teste", mention="<@1>"))
+        self.espera = self.enterContext(patch("cartoes.asyncio", wraps=asyncio, sleep=AsyncMock())).sleep
+
+    async def executar(self, nome):
+        await hoodybot.bot.tree.get_command(nome).callback(self.i)
+        if nome in ("coinflip", "d6", "d20", "d100"):
+            return self.i.edit_original_response.await_args.kwargs["view"]
+        return self.i.response.send_message.await_args.kwargs["view"]
+
+    async def test_comandos_v2(self):
+        for nome in ("hoody", "coinflip", "d6", "d20", "d100", "piadas", "dev", "site", "servers", "info", "ping", "date"):
+            with self.subTest(nome=nome):
+                await self.executar(nome)
+                args = self.i.response.send_message.await_args.kwargs
+                with handle_message_parameters(**args) as params:
+                    dados = params.payload or json.loads(params.multipart[0]["value"])
+                    self.assertTrue(dados["flags"] & 32768)
+                    self.assertEqual(dados["components"][0]["type"], 17)
+                    self.assertNotIn("embeds", dados)
+
+    async def test_site_com_e_sem_anexos(self):
+        painel = await self.executar("site")
+        self.assertNotIn("attachment://", str(painel.to_components()))
+        self.i.app_permissions.attach_files = True
+        painel = await self.executar("site")
+        with handle_message_parameters(**self.i.response.send_message.await_args.kwargs) as params:
+            self.assertEqual(params.files[0].filename, "hoody.png")
+            self.assertIn("attachment://hoody.png", str(painel.to_components()))
+        self.assertEqual([b.label for b in painel.caixa.children[-1].children], ["Acessar site", "Ver comandos"])
+
+    async def test_dev_rotulos_destinos_e_icones(self):
+        github = discord.PartialEmoji(name="hoody_github", id=111)
+        instagram = discord.PartialEmoji(name="hoody_instagram", id=222)
+        bot = Dados(fetch_application_emojis=AsyncMock(return_value=[github]),
+                    create_application_emoji=AsyncMock(return_value=instagram))
+        with patch.dict(cartoes.ICONES):
+            await cartoes.carregar_icones(bot)
+            bot.create_application_emoji.assert_awaited_once()
+            self.assertEqual(bot.create_application_emoji.await_args.kwargs["name"], "hoody_instagram")
+            painel = await self.executar("dev")
+        botoes = painel.to_components()[0]["components"][-1]["components"]
+        self.assertEqual([(b["label"], b["url"], b["emoji"]["id"]) for b in botoes], [
+            ("GitHub", "https://github.com/gabriel-silira", 111),
+            ("oliveiraslr", "https://www.instagram.com/oliveiraslr/", 222),
+            ("WebNest", "https://www.instagram.com/webnest.br/", 222),
+        ])
+
+    async def test_repetir_so_pelo_autor_e_expirar(self):
+        for nome in ("coinflip", "d6", "d20", "d100", "piadas", "info", "ping"):
+            with self.subTest(nome=nome):
+                painel = await self.executar(nome)
+                self.assertEqual(painel.timeout, 300)
+                outro = interacao(self.i.guild, Dados(id=2))
+                self.assertFalse(await painel.interaction_check(outro))
+                self.assertTrue(outro.response.send_message.await_args.kwargs["ephemeral"])
+                clique = interacao(self.i.guild, self.i.user)
+                self.assertTrue(await painel.interaction_check(clique))
+                await painel.botao.callback(clique)
+                clique.response.send_message.assert_not_awaited()
+                if isinstance(painel, cartoes.Sorteio):
+                    self.assertIs(clique.edit_original_response.await_args.kwargs["view"], painel)
+                    clique.edit_original_response.reset_mock()
+                else:
+                    self.assertIs(clique.response.edit_message.await_args.kwargs["view"], painel)
+                await painel.on_timeout()
+                self.assertTrue(painel.botao.disabled)
+                clique.edit_original_response.assert_awaited_once()
+
+    async def test_dados_valor_maximo(self):
+        for lados in (6, 20, 100):
+            with patch("cartoes.random.randint", side_effect=[lados, 1]) as sortear:
+                painel = await self.executar(f"d{lados}")
+                sortear.assert_called_once_with(1, lados)
+                self.assertEqual(painel.to_components()[0]["accent_color"], VERDE)
+                await painel.botao.callback(self.i)
+                self.assertEqual(painel.to_components()[0]["accent_color"], AZUL)
+                self.assertIn("# 1", painel.cabecalho.content)
+
+    async def test_gifs_da_moeda_terminam_na_face_sorteada(self):
+        self.i.app_permissions.attach_files = True
+        painel = None
+        for n, face in enumerate(("Coroa", "Coroa", "Coroa", "Cara"), 1):
+            with patch("cartoes.random.choice", return_value=face) as sorteio:
+                if painel is None:
+                    painel = await self.executar("coinflip")
+                    giro = self.i.response.send_message.await_args.kwargs
+                else:
+                    await painel.botao.callback(self.i)
+                    giro = self.i.response.edit_message.await_args.kwargs
+                sorteio.assert_called_once_with(("Cara", "Coroa"))
+            self.assertIn(f"Jogada nº {n}", giro["view"].cabecalho.content)
+            self.assertTrue(giro["view"].caixa.children[-1].children[0].disabled)
+            self.assertFalse(painel.botao.disabled)
+            self.assertEqual(painel.cabecalho.content, f"## 🪙 Cara ou coroa\n-# Jogada nº {n}")
+            final = self.i.edit_original_response.await_args.kwargs
+            with handle_message_parameters(**giro) as inicio, handle_message_parameters(**final) as fim:
+                self.assertEqual(inicio.files[0].filename, "moeda.gif")
+                self.assertEqual(fim.files[0].filename, "moeda.png")
+                with Image.open(inicio.files[0].fp) as gif, Image.open(fim.files[0].fp) as png:
+                    self.assertTrue(gif.is_animated)
+                    self.assertNotIn("loop", gif.info)
+                    gif.seek(gif.n_frames - 1)
+                    self.assertEqual(gif.convert("RGB").tobytes(), png.convert("RGB").tobytes())
+                    with Image.open(cartoes.IMAGENS / f"{face.lower()}.png") as esperado:
+                        self.assertEqual(png.convert("RGB").tobytes(), esperado.convert("RGB").tobytes())
+        self.i.response.send_message.assert_awaited_once()
+        self.assertEqual(self.i.response.edit_message.await_count, 3)
+        self.assertEqual(self.i.edit_original_response.await_count, 4)
+
+    def test_numeracao_dos_dados(self):
+        for lados in (20, 100):
+            for valor in range(1, lados + 1):
+                faces = dados._numeracao(lados, valor)
+                self.assertEqual(faces[0], valor)
+                self.assertEqual(sorted(faces), list(range(1, lados + 1)))
+                if lados == 20:
+                    self.assertTrue(all(a + b == 21 for a, b in zip(faces, reversed(faces))))
+
+    async def test_dados_gifs_e_contador(self):
+        self.i.app_permissions.attach_files = True
+        for lados in (6, 20, 100):
+            nome = f"d{lados}"
+            for n, valor in enumerate((3, 3, lados), 1):
+                with patch("cartoes.random.randint", return_value=valor) as sorteio:
+                    if n == 1:
+                        painel = await self.executar(nome)
+                        giro = self.i.response.send_message.await_args.kwargs
+                    else:
+                        await painel.botao.callback(self.i)
+                        giro = self.i.response.edit_message.await_args.kwargs
+                    sorteio.assert_called_once_with(1, lados)
+                self.assertIn(f"Jogada nº {n}", painel.cabecalho.content)
+                self.assertNotIn(f"\n# {valor}", painel.cabecalho.content)
+                self.assertIn(f"attachment://{nome}.gif", str(giro["view"].to_components()))
+                self.assertIn(f"attachment://{nome}.png", str(painel.to_components()))
+                self.assertIn(f"Resultado da jogada · {valor}", str(painel.to_components()))
+                final = self.i.edit_original_response.await_args.kwargs
+                with handle_message_parameters(**giro) as inicio, handle_message_parameters(**final) as fim:
+                    self.assertEqual(inicio.files[0].filename, f"{nome}.gif")
+                    self.assertEqual(fim.files[0].filename, f"{nome}.png")
+                    with Image.open(inicio.files[0].fp) as gif, Image.open(fim.files[0].fp) as png:
+                        self.assertTrue(gif.is_animated)
+                        self.assertNotIn("loop", gif.info)
+                        self.assertEqual(gif.size, (720, 360))
+                        self.assertEqual(png.size, gif.size)
+                        self.assertEqual(gif.n_frames, 19 if lados == 100 else 23)
+                        self.assertEqual(gif.info["duration"], 60 if lados == 100 else 50)
+                        gif.seek(gif.n_frames - 1)
+                        self.assertEqual(gif.info["duration"], 400)
+                        self.assertEqual(gif.convert("RGB").tobytes(), png.convert("RGB").tobytes())
+
+    async def test_moeda_sem_anexos_e_clique_duplo(self):
+        painel = await self.executar("coinflip")
+        self.assertRegex(painel.cabecalho.content, r"# (Cara|Coroa)")
+        outro = interacao(self.i.guild, self.i.user)
+        async def durante_giro(segundos):
+            await painel.botao.callback(outro)
+        self.espera.side_effect = durante_giro
+        with patch("cartoes.random.choice", return_value="Coroa") as sorteio:
+            await painel.botao.callback(self.i)
+        sorteio.assert_called_once()
+        outro.response.defer.assert_awaited_once()
+        self.assertEqual(painel.jogadas, 2)
+        self.assertIn("# Coroa", painel.cabecalho.content)
+
+    async def test_falha_ao_exibir_face_preserva_resultado(self):
+        self.i.app_permissions.attach_files = True
+        self.i.edit_original_response.side_effect = [discord.HTTPException(Dados(status=503, reason="erro"), "erro"), None]
+        with patch("cartoes.random.choice", return_value="Cara") as sorteio:
+            painel = await self.executar("coinflip")
+        sorteio.assert_called_once()
+        self.assertIn("# Cara", painel.cabecalho.content)
+        self.assertEqual(painel.jogadas, 1)
+        self.assertEqual(self.i.edit_original_response.await_args.kwargs["attachments"], [])
+        self.i.response.send_message.await_args.kwargs["files"][0].close()
+        self.i.edit_original_response.await_args_list[0].kwargs["attachments"][0].close()
+
+    async def test_ping_muda_classificacao(self):
+        painel = await self.executar("ping")
+        for ms, nivel, cor in [(99, "Excelente", VERDE), (100, "Boa", AZUL), (200, "Regular", AMARELO), (300, "Alta", VERMELHO)]:
+            self.i.client.latency = ms / 1000
+            await painel.botao.callback(self.i)
+            self.assertIn(nivel, painel.cabecalho.content)
+            self.assertEqual(painel.to_components()[0]["accent_color"], cor)
+
+    async def test_relogio_por_cinco_minutos(self):
+        inicio = datetime(2026, 12, 15, 23, 59, 59, tzinfo=relogio.BRASILIA)
+        segundos = 0
+        async def esperar(intervalo):
+            nonlocal segundos
+            segundos += intervalo
+        with patch("relogio.monotonic", side_effect=lambda: segundos), \
+             patch("relogio.asyncio.sleep", side_effect=esperar), \
+             patch("relogio.agora", side_effect=lambda: inicio + timedelta(seconds=segundos)):
+            painel = await self.executar("time")
+            self.assertTrue(handle_message_parameters(view=painel).payload["flags"] & 32768)
+            self.assertIn("23:59:59", painel.cabecalho.content)
+            duplicada = interacao(self.i.guild, Dados(id=2))
+            await relogio.iniciar(duplicada)
+            self.assertTrue(duplicada.response.send_message.await_args.kwargs["ephemeral"])
+            await relogio.ativos[self.i.channel_id]
+        edicoes = self.i.edit_original_response.await_args_list
+        self.assertEqual(len(edicoes), 300)
+        self.assertIn("00:00:00", edicoes[0].kwargs["view"].cabecalho.content)
+        fim = edicoes[-1].kwargs["view"]
+        self.assertIn("00:04:59", fim.cabecalho.content)
+        self.assertIn("Concluído", fim.cabecalho.content)
+        self.assertFalse(fim.is_dispatchable())
+        self.assertNotIn(self.i.channel_id, relogio.ativos)
+
+    async def test_relogio_para_se_apagar_mensagem(self):
+        self.i.edit_original_response.side_effect = discord.NotFound(Dados(status=404, reason="Not Found"), "apagada")
+        with patch("relogio.asyncio.sleep", new_callable=AsyncMock):
+            await self.executar("time")
+            await relogio.ativos[self.i.channel_id]
+        self.i.edit_original_response.assert_awaited_once()
+        self.assertNotIn(self.i.channel_id, relogio.ativos)
 
 
 class Spotify(unittest.IsolatedAsyncioTestCase):
@@ -341,6 +693,172 @@ class Anexos(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(chamada.kwargs["encode"])
             sinal.frombytes(decoder.decode(chamada.args[0]))
         self.assertGreater(max(map(abs, sinal)), 500)
+
+
+class Moderacao(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.guild = Dados(owner_id=1, unban=AsyncMock())
+        def membro(id):
+            return Dados(
+                id=id, guild=self.guild, top_role=id, mention=f"<@{id}>", timed_out_until=None,
+                display_avatar=Dados(url="https://cdn.discordapp.com/avatar.png"),
+                guild_permissions=discord.Permissions(ban_members=True, moderate_members=True, kick_members=True),
+                ban=AsyncMock(), timeout=AsyncMock(), kick=AsyncMock(),
+            )
+        self.alvo, self.autor, self.guild.me = membro(2), membro(3), membro(4)
+        self.banido = Dados(id=123, mention="<@123>", display_avatar=self.alvo.display_avatar)
+        self.guild.fetch_member = AsyncMock(side_effect=lambda id: self.autor if id == 3 else self.alvo)
+        self.i = interacao(self.guild, self.autor)
+
+    async def pedido(self, nome, minutos=None):
+        comando = hoodybot.bot.tree.get_command(nome)
+        if nome == "timeout":
+            await comando.callback(self.i, self.alvo, minutos, "spam")
+        elif nome == "unban":
+            await comando.callback(self.i, self.banido, "Recurso aceito")
+        else:
+            await comando.callback(self.i, self.alvo, "spam")
+        args = self.i.response.send_message.await_args.kwargs
+        self.assertTrue(args["ephemeral"])
+        view = args["view"]
+        self.assertTrue(handle_message_parameters(view=view).payload["flags"] & 32768)
+        self.assertEqual(view.timeout, 60)
+        self.assertEqual(view.to_components()[0]["components"][0]["type"], 9)
+        self.alvo.ban.assert_not_awaited()
+        self.alvo.timeout.assert_not_awaited()
+        self.alvo.kick.assert_not_awaited()
+        self.guild.unban.assert_not_awaited()
+        return view
+
+    async def clicar(self, view, indice=0, usuario=None):
+        clique = interacao(self.guild, usuario or self.autor)
+        if await view.interaction_check(clique):
+            await view.caixa.children[-1].children[indice].callback(clique)
+        return clique
+
+    async def test_botoes_e_titulos_em_portugues(self):
+        for nome, minutos, botao in [
+            ("ban", None, "Banir"),
+            ("unban", None, "Desbanir"),
+            ("kick", None, "Expulsar"),
+            ("timeout", 5, "Aplicar timeout"),
+            ("timeout", 0, "Remover timeout"),
+        ]:
+            with self.subTest(nome=nome, minutos=minutos):
+                view = await self.pedido(nome, minutos)
+                self.assertEqual([b.label for b in view.caixa.children[-1].children], [botao, "Cancelar"])
+                self.assertEqual(view.cabecalho.content.splitlines()[0], f"## {botao}?")
+
+    async def test_desbanir_exibe_motivo_correto(self):
+        view = await self.pedido("unban")
+        self.assertNotIn("Exclusão de mensagens", view.resumo)
+        clique = await self.clicar(view)
+        self.guild.fetch_member.assert_awaited_once_with(self.autor.id)
+        self.guild.unban.assert_awaited_once_with(self.banido, reason="Recurso aceito")
+        args = clique.followup.send.await_args.kwargs
+        self.assertFalse(args["ephemeral"])
+        self.assertTrue(handle_message_parameters(view=args["view"]).payload["flags"] & 32768)
+        cabecalho = args["view"].cabecalho.content
+        self.assertIn("Banimento removido", cabecalho)
+        self.assertIn("**Motivo do desbanimento** · Recurso aceito", cabecalho)
+
+    async def test_expulsar_so_pelo_autor_uma_vez(self):
+        self.autor.guild_permissions.ban_members = False
+        view = await self.pedido("kick")
+        self.assertNotIn("Exclusão de mensagens", view.resumo)
+        await self.clicar(view, usuario=self.alvo)
+        self.alvo.kick.assert_not_awaited()
+        clique = await self.clicar(view)
+        await self.clicar(view)
+        self.alvo.kick.assert_awaited_once_with(reason="spam")
+        self.alvo.ban.assert_not_awaited()
+        args = clique.followup.send.await_args.kwargs
+        self.assertFalse(args["ephemeral"])
+        self.assertIn("**Motivo da expulsão** · spam", args["view"].cabecalho.content)
+
+    async def test_cancelar_e_expirar_kick_e_unban(self):
+        for nome in ("kick", "unban"):
+            view = await self.pedido(nome)
+            clique = await self.clicar(view, 1)
+            clique.response.edit_message.assert_awaited_once()
+            await self.clicar(view)
+            view = await self.pedido(nome)
+            await view.on_timeout()
+            await self.clicar(view)
+        self.alvo.kick.assert_not_awaited()
+        self.guild.unban.assert_not_awaited()
+
+    async def test_revalidar_cargo_e_permissoes(self):
+        for obj, atributo, valor, nome in [
+            (self.alvo, "top_role", self.autor.top_role, "kick"),
+            (self.autor, "guild_permissions", discord.Permissions(ban_members=True), "kick"),
+            (self.guild.me, "guild_permissions", discord.Permissions(kick_members=True), "unban"),
+        ]:
+            view = await self.pedido(nome)
+            with patch.object(obj, atributo, valor):
+                clique = await self.clicar(view)
+            clique.followup.send.assert_not_awaited()
+            clique.edit_original_response.assert_awaited_once()
+        self.alvo.kick.assert_not_awaited()
+        self.guild.unban.assert_not_awaited()
+
+    async def test_banimento_inexistente(self):
+        view = await self.pedido("unban")
+        self.guild.unban.side_effect = discord.NotFound(Dados(status=404, reason="Not Found"), "Unknown Ban")
+        clique = await self.clicar(view)
+        clique.followup.send.assert_not_awaited()
+        painel = clique.edit_original_response.await_args.kwargs["view"]
+        self.assertIn("banimento ativo", painel.cabecalho.content)
+
+    async def test_timeout(self):
+        view = await self.pedido("timeout", 40320)
+        self.assertTrue(await view.interaction_check(self.i))
+        await view.confirmar(self.i)
+        self.alvo.timeout.assert_awaited_once_with(timedelta(days=28), reason="spam")
+        self.assertIn("Timeout aplicado", self.i.followup.send.await_args.kwargs["view"].cabecalho.content)
+        self.assertFalse(self.i.followup.send.await_args.kwargs["ephemeral"])
+        self.assertFalse(await view.interaction_check(self.i))
+
+    async def test_remocao(self):
+        await (await self.pedido("timeout", 0)).confirmar(self.i)
+        self.alvo.timeout.assert_awaited_once_with(None, reason="spam")
+        self.assertIn("Timeout removido", self.i.followup.send.await_args.kwargs["view"].cabecalho.content)
+
+    async def test_ban(self):
+        view = await self.pedido("ban")
+        self.assertFalse(await view.interaction_check(interacao(self.guild, self.alvo)))
+        self.assertTrue(await view.interaction_check(self.i))
+        await view.confirmar(self.i)
+        self.alvo.ban.assert_awaited_once_with(reason="spam", delete_message_seconds=86400)
+
+    async def test_revalidacao(self):
+        view = await self.pedido("ban")
+        self.autor.guild_permissions.ban_members = False
+        await view.confirmar(self.i)
+        self.alvo.ban.assert_not_awaited()
+        self.i.followup.send.assert_not_awaited()
+
+    async def test_timeout_alterado_por_outro_moderador(self):
+        view = await self.pedido("timeout", 0)
+        self.alvo.timed_out_until = discord.utils.utcnow() + timedelta(minutes=20)
+        await view.confirmar(self.i)
+        self.alvo.timeout.assert_not_awaited()
+        self.i.followup.send.assert_not_awaited()
+
+    async def test_cancelar_e_expirar(self):
+        view = await self.pedido("timeout", 20)
+        await view.cancelar(self.i)
+        self.i.response.edit_message.assert_awaited_once()
+        await (await self.pedido("ban")).on_timeout()
+        self.i.edit_original_response.assert_awaited_once()
+        self.alvo.ban.assert_not_awaited()
+        self.alvo.timeout.assert_not_awaited()
+
+    async def test_hierarquia_e_limites(self):
+        for minutos in (-1, 40321):
+            self.assertTrue(moderacao.impedimento(self.guild, self.autor, self.alvo, "timeout", minutos))
+        self.alvo.top_role = self.autor.top_role
+        self.assertTrue(moderacao.impedimento(self.guild, self.autor, self.alvo, "ban"))
 
 
 class Musica(unittest.IsolatedAsyncioTestCase):

@@ -94,23 +94,23 @@
                 <div class="command-grid">
                     <article class="command-card">
                         <h3><code>/ban</code></h3>
-                        <p>Bane um membro do servidor e registra o motivo informado.</p>
-                        <code class="command-example">/ban @usuário motivo</code>
+                        <p>Pede confirmação antes de banir e apagar as mensagens do membro das últimas 24 horas.</p>
+                        <code class="command-example">/ban member:@usuário reason:ameaças</code>
                     </article>
                     <article class="command-card">
                         <h3><code>/unban</code></h3>
-                        <p>Remove o banimento de um usuário e registra o motivo.</p>
-                        <code class="command-example">/unban @usuário motivo</code>
+                        <p>Pede confirmação antes de remover o banimento e registrar o motivo.</p>
+                        <code class="command-example">/unban user:@usuário reason:recurso aceito</code>
                     </article>
                     <article class="command-card">
                         <h3><code>/kick</code></h3>
-                        <p>Expulsa um membro do servidor sem aplicar banimento.</p>
-                        <code class="command-example">/kick @usuário motivo</code>
+                        <p>Pede confirmação antes de expulsar um membro sem bani-lo.</p>
+                        <code class="command-example">/kick member:@usuário reason:ofensas</code>
                     </article>
                     <article class="command-card">
                         <h3><code>/timeout</code></h3>
-                        <p>Aplica um timeout por minutos. Use <code>0</code> para remover.</p>
-                        <code class="command-example">/timeout @usuário 10 motivo</code>
+                        <p>Confirma um timeout de até 28 dias. Use <code>minutes:0</code> para remover.</p>
+                        <code class="command-example">/timeout member:@usuário minutes:10 reason:ofensas</code>
                     </article>
                 </div>
             </section>
@@ -151,9 +151,9 @@
                         <code class="command-example">/hoody</code>
                     </article>
                     <article class="command-card">
-                        <h3><code>/moeda</code></h3>
+                        <h3><code>/coinflip</code></h3>
                         <p>Sorteia entre cara e coroa.</p>
-                        <code class="command-example">/moeda</code>
+                        <code class="command-example">/coinflip</code>
                     </article>
                     <article class="command-card">
                         <h3><code>/d6</code></h3>
@@ -172,7 +172,7 @@
                     </article>
                     <article class="command-card">
                         <h3><code>/piadas</code></h3>
-                        <p>Escolhe uma piada aleatória da coleção do Hoody.</p>
+                        <p><strong>Exclusivo do Hoody</strong> · Conta uma piada aleatória da nossa coleção.</p>
                         <code class="command-example">/piadas</code>
                     </article>
                 </div>
@@ -191,7 +191,7 @@
                     </article>
                     <article class="command-card">
                         <h3><code>/dev</code></h3>
-                        <p>Mostra quem criou o Hoody Bot.</p>
+                        <p>Mostra o desenvolvedor e os links do GitHub e do Instagram.</p>
                         <code class="command-example">/dev</code>
                     </article>
                     <article class="command-card">
@@ -200,14 +200,14 @@
                         <code class="command-example">/site</code>
                     </article>
                     <article class="command-card">
-                        <h3><code>/servidores</code></h3>
+                        <h3><code>/servers</code></h3>
                         <p>Mostra em quantos servidores o bot está presente.</p>
-                        <code class="command-example">/servidores</code>
+                        <code class="command-example">/servers</code>
                     </article>
                     <article class="command-card">
-                        <h3><code>/infos</code></h3>
+                        <h3><code>/info</code></h3>
                         <p>Envia uma informação aleatória sobre o Hoody.</p>
-                        <code class="command-example">/infos</code>
+                        <code class="command-example">/info</code>
                     </article>
                     <article class="command-card">
                         <h3><code>/ping</code></h3>
@@ -215,14 +215,14 @@
                         <code class="command-example">/ping</code>
                     </article>
                     <article class="command-card">
-                        <h3><code>/data</code></h3>
-                        <p>Mostra a data atual configurada no ambiente do bot.</p>
-                        <code class="command-example">/data</code>
+                        <h3><code>/date</code></h3>
+                        <p>Mostra a data e o dia da semana em Brasília.</p>
+                        <code class="command-example">/date</code>
                     </article>
                     <article class="command-card">
-                        <h3><code>/hora</code></h3>
-                        <p>Mostra o horário atual configurado no ambiente do bot.</p>
-                        <code class="command-example">/hora</code>
+                        <h3><code>/time</code></h3>
+                        <p>Mostra o horário de Brasília ao vivo por cinco minutos.</p>
+                        <code class="command-example">/time</code>
                     </article>
                 </div>
             </section>
