@@ -20,8 +20,8 @@
     <link rel="stylesheet" href="style/showcase.css?v=8">
     <link rel="stylesheet" href="style/footer.css?v=5">
     <link rel="stylesheet" href="style/comandos.css?v=14">
-    <script src="script/script.js?v=6" defer></script>
-    <script type="module" src="script/comandos.js?v=13"></script>
+    <script src="script/script.js?v=7" defer></script>
+    <script type="module" src="script/comandos.js?v=15"></script>
     <script type="module" src="script/cartoon.js?v=4"></script>
     <link rel="icon" type="image/webp" href="images/hoody-logo.webp?v=2">
 </head>
@@ -45,13 +45,13 @@
     </svg>
     <header class="site-header">
         <div class="header-container">
-            <a class="brand" href="index.html" aria-label="HoodyBot — página inicial">
+            <a class="brand" href="./" aria-label="HoodyBot — página inicial">
                 <img src="images/hoody-logo.webp?v=2" width="64" height="64" alt="">HoodyBot
             </a>
 
             <nav class="desktop-nav" aria-label="Navegação principal">
-                <a href="index.html">Início</a>
-                <a href="comandos.html" aria-current="page">Comandos</a>
+                <a href="./">Início</a>
+                <a href="comandos" aria-current="page">Comandos</a>
             </nav>
             <a class="source-link" href="https://github.com/gabriel-silira/hoody-bot" target="_blank"
                 rel="noopener noreferrer">
@@ -70,14 +70,14 @@
                     <span aria-hidden="true"></span>
                 </button>
                 <nav class="mobile-menu" id="mobile-menu" aria-label="Navegação móvel">
-                    <a href="index.html">
+                    <a href="./">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
                             <path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-5v-7h-4v7H5a2 2 0 0 1-2-2Z"/>
                         </svg>
                         Início
                     </a>
-                    <a href="comandos.html" aria-current="page">
+                    <a href="comandos" aria-current="page">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
                             <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/>
@@ -101,7 +101,7 @@
         </div>
     </header>
 
-    <main id="conteudo">
+    <main id="conteudo" tabindex="-1">
         <div class="guide-sky" aria-hidden="true">
             <div class="guide-art">
                 <div class="cartoon-art">
@@ -768,8 +768,8 @@
                                         <img src="images/hoody-perfil.webp?v=2" alt="" width="68" height="68" loading="lazy">
                                     </div>
                                     <div class="demo-controls">
-                                        <a href="index.html">🌐 Meu site</a>
-                                        <a href="comandos.html">📘 Meus comandos</a>
+                                        <a href="./">🌐 Meu site</a>
+                                        <a href="comandos">📘 Meus comandos</a>
                                     </div>
                                 </div>
                                 <div class="demo-response" data-panel="piadas" hidden>
@@ -1129,8 +1129,8 @@
                                     <p>Conheça o Hoody e descubra o que ele pode fazer no seu servidor.</p>
                                     <img class="site-banner" data-src="images/hoody-faixa.webp" alt="Banner do Hoody" width="680" height="240" decoding="async">
                                     <div class="demo-controls">
-                                        <a href="index.html">🌐 Acessar site</a>
-                                        <a href="comandos.html">📘 Ver comandos</a>
+                                        <a href="./">🌐 Acessar site</a>
+                                        <a href="comandos">📘 Ver comandos</a>
                                     </div>
                                 </div>
                                 <div class="demo-response" data-utility="dev" hidden>
@@ -1607,14 +1607,14 @@
         </section>
 
         <div class="footer-content">
-            <a class="footer-brand" href="index.html#home" aria-label="HoodyBot — página inicial">
+            <a class="footer-brand" href="./" aria-label="HoodyBot — página inicial">
                 <img src="images/hoody-logo.webp?v=2" loading="lazy" width="48" height="48" alt="">HoodyBot
             </a>
             <nav class="footer-nav" aria-label="Navegação do rodapé">
-                <a href="index.html#home">Início</a>
-                <a href="index.html#conheca">Conheça o Hoody</a>
-                <a href="comandos.html">Comandos</a>
-                <a href="index.html#ajuda">Central de ajuda</a>
+                <a href="./">Início</a>
+                <a href="./?secao=conheca">Conheça o Hoody</a>
+                <a href="comandos">Comandos</a>
+                <a href="./?secao=ajuda">Central de ajuda</a>
             </nav>
             <a class="footer-top" href="#topo" aria-label="Voltar ao topo" title="Voltar ao topo">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"

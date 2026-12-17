@@ -1,5 +1,42 @@
 document.body.classList.remove("no-js");
 
+// As âncoras do HTML continuam funcionando sem JavaScript. Na página ativa,
+// o navegador guarda a posição da rolagem em cada entrada do histórico.
+const sections = new Map();
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  const id = link.hash.slice(1);
+  const section = document.getElementById(id);
+  if (!section || section.classList.contains("guide")) continue;
+  section.tabIndex = -1;
+  sections.set(id, section);
+  link.href = id === "home" ? "./" : "?secao=" + id;
+  link.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (Math.abs(section.getBoundingClientRect().top) > 1) history.pushState(history.state, "");
+    section.focus({preventScroll:true});
+    section.scrollIntoView();
+  });
+}
+
+function openLinkedSection() {
+  const url = new URL(location.href);
+  const id = url.searchParams.get("secao") || url.hash.slice(1);
+  const section = sections.get(id);
+  // O guia resolve os links antigos de comandos em comandos.js.
+  if (!url.searchParams.has("secao") && !url.href.includes("#")) return;
+  if (!section && document.body.classList.contains("guide-page") && !url.searchParams.has("secao")) return;
+  url.searchParams.delete("secao");
+  url.hash = "";
+  history.replaceState(history.state, "", url);
+  if (section) {
+    section.focus({preventScroll:true});
+    section.scrollIntoView({behavior:"instant"});
+  }
+}
+openLinkedSection();
+window.addEventListener("hashchange", openLinkedSection);
+
 const menuButton = document.querySelector(".menu-button");
 const mobileMenu = document.querySelector(".mobile-menu");
 

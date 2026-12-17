@@ -44,7 +44,7 @@ def boas_vindas(interacao):
     nome = texto(interacao.user.display_name)
     painel = Painel(f"👋 Olá, {nome}!", "Eu sou o Hoody, um bot brasileiro feito para a sua comunidade.",
                     imagem=interacao.client.user.display_avatar.url)
-    painel.secao(ui.ActionRow(link("Meu site", "🌐", SITE), link("Meus comandos", "📘", SITE + "comandos.html")))
+    painel.secao(ui.ActionRow(link("Meu site", "🌐", SITE), link("Meus comandos", "📘", SITE + "comandos")))
     return painel
 
 
@@ -64,7 +64,7 @@ async def enviar_site(interacao):
     if interacao.app_permissions.attach_files:
         anexos["file"] = discord.File(IMAGENS / "HoodyBanner.png", filename="hoody.png")
         painel.caixa.add_item(ui.MediaGallery().add_item(media="attachment://hoody.png", description="Banner do Hoody"))
-    painel.secao(ui.ActionRow(link("Acessar site", "🌐", SITE), link("Ver comandos", "📘", SITE + "comandos.html")))
+    painel.secao(ui.ActionRow(link("Acessar site", "🌐", SITE), link("Ver comandos", "📘", SITE + "comandos")))
     await interacao.response.send_message(view=painel, allowed_mentions=SEM_MENCOES, **anexos)
 
 

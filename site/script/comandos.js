@@ -36,7 +36,7 @@ for (const guide of guides) {
     groups.set(group, section);
   }
   const link = document.createElement("a");
-  link.href = "#" + guide.id;
+  link.href = "?comando=" + guide.id;
   link.textContent = "/" + guide.id;
   const terms = normalize([label, guide.id, synonyms[guide.id] || "", guide.querySelector(".summary").textContent,
     ...Array.from(guide.querySelectorAll(".sample code"), node => node.textContent)].join(" "));
@@ -50,7 +50,7 @@ for (const guide of guides) {
   share.setAttribute("aria-label", "Copiar link de /" + guide.id);
   share.title = "Copiar link";
   share.innerHTML = icon("link");
-  share.onclick = () => copy(new URL(link.href).href, "Link copiado", title);
+  share.onclick = () => copy(link.href, "Link copiado", title);
   title.after(share);
   for (const sample of guide.querySelectorAll(".sample")) {
     const copyButton = document.createElement("button");
@@ -136,20 +136,37 @@ function show(id, focus = false) {
   }
 }
 
+// O parâmetro do link compartilhado (ou o fragmento antigo) só é usado
+// na chegada. Voltar, Avançar e recarregar usam a seleção do histórico.
 function route(focus) {
-  const key = location.hash.slice(1);
-  if (!key || links.has(key) || Object.hasOwn(defaults, key)) show(defaults[key] || key, focus);
-  else if (!active) show("timeout");
+  const url = new URL(location.href);
+  const key = url.searchParams.get("comando") || url.hash.slice(1);
+  const target = Object.hasOwn(defaults, key) ? defaults[key] : key;
+  const id = links.has(target) ? target : history.state?.command || active?.id || "timeout";
+  if (url.href.includes("#") || url.searchParams.has("comando") || history.state?.command !== id) {
+    url.searchParams.delete("comando");
+    url.hash = "";
+    history.replaceState({...history.state, command:id}, "", url);
+  }
+  if (active?.id !== id) show(id, focus);
 }
 function navigate(id, focus = true) {
-  if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+  if (active.id !== id) history.pushState({command:id}, "");
   show(id, focus);
 }
-list.addEventListener("click", event => {
-  const link = event.target.closest("a");
-  if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+for (const link of document.querySelectorAll(".related a")) {
+  link.href = links.get(link.hash.slice(1)).link.href;
+}
+document.querySelector(".guide-layout").addEventListener("click", event => {
+  const link = event.target.closest(".group-links a, .related a");
+  if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const id = new URLSearchParams(link.search).get("comando");
+  if (!links.has(id)) return;
   event.preventDefault();
-  navigate(link.hash.slice(1));
+  navigate(id);
+});
+window.addEventListener("popstate", () => {
+  if (!location.hash) route(true);
 });
 window.addEventListener("hashchange", () => route(true));
 mobile.addEventListener("change", () => toggleList(false));

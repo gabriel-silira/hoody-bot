@@ -1,6 +1,6 @@
 # <img src="bot/images/HoodyAvatar.png" width="44" height="44" alt=""> Hoody Bot
 
-**Versão 3.0.0** · 21 comandos para o Discord
+**Versão 3.0.1** · 21 comandos para o Discord
 
 O Hoody é um bot brasileiro que ajuda a moderar seu servidor, toca músicas no canal de voz e anima o chat com dados, cara ou coroa e piadas. Você também pode consultar a data, acompanhar o horário de Brasília e conferir a latência do bot.
 
@@ -8,7 +8,7 @@ O Hoody é um bot brasileiro que ajuda a moderar seu servidor, toca músicas no 
   <img src="bot/images/HoodyBanner.png" alt="Estrela cadente sobre o horizonte azul do Hoody" width="680">
 </p>
 
-[➕ Adicionar ao Discord](https://discord.com/oauth2/authorize?client_id=1446697773284987015&permissions=268435456&integration_type=0&scope=bot) · [🌐 Site oficial](https://hoodybot.vercel.app) · [🔍 Buscar comandos](https://hoodybot.vercel.app/comandos.html)
+[➕ Adicionar ao Discord](https://discord.com/oauth2/authorize?client_id=1446697773284987015&permissions=268435456&integration_type=0&scope=bot) · [🌐 Site oficial](https://hoodybot.vercel.app) · [🔍 Buscar comandos](https://hoodybot.vercel.app/comandos)
 
 ## 📘 Por onde começar
 
@@ -16,13 +16,13 @@ O Hoody é um bot brasileiro que ajuda a moderar seu servidor, toca músicas no 
 2. Digite `/help` no chat e selecione o comando do Hoody.
 3. Toque em **Detalhes** em Moderação, Música, Entretenimento ou Utilidades. Só você verá as instruções e os exemplos da categoria.
 
-## 🌌 O novo site da versão 3.0.0
+## 🌌 O site do Hoody na versão 3.0.1
 
 O Hoody ganhou um novo visual, com capa ao vento e céu estrelado. O site funciona no computador e no celular e respeita a preferência de movimento reduzido do dispositivo.
 
-- [Conheça o Hoody](https://hoodybot.vercel.app/#conheca) e experimente um timeout, role dados, lance a moeda ou consulte o relógio. Na aba **Música**, você pode ouvir três faixas de exemplo e testar o reprodutor.
-- [Abra a central de ajuda](https://hoodybot.vercel.app/#ajuda) para navegar pelas categorias do `/help` e ver o que aparece ao tocar em **Detalhes**.
-- [Explore os 21 comandos](https://hoodybot.vercel.app/comandos.html). Pressione `/` para abrir a busca, digite um nome ou uma palavra como `silenciar` e pressione **Enter**. Cada guia tem instruções, exemplos para copiar, dúvidas frequentes, uma simulação e um link para compartilhar.
+- [Conheça o Hoody](https://hoodybot.vercel.app/?secao=conheca) e experimente um timeout, role dados, lance a moeda ou consulte o relógio. Na aba **Música**, você pode ouvir três faixas de exemplo e testar o reprodutor.
+- [Abra a central de ajuda](https://hoodybot.vercel.app/?secao=ajuda) para navegar pelas categorias do `/help` e ver o que aparece ao tocar em **Detalhes**.
+- [Explore os 21 comandos](https://hoodybot.vercel.app/comandos). Pressione `/` para abrir a busca, digite um nome ou uma palavra como `silenciar` e pressione **Enter**. Cada guia tem instruções, exemplos para copiar, dúvidas frequentes, uma simulação e um link para compartilhar.
 
 As simulações acontecem no navegador. Você pode testar os comandos sem enviar mensagens ao Discord, moderar membros reais ou entrar em um canal de voz. Se abrir um endereço que não existe, a página 404 do Hoody leva você de volta ao início ou ao guia.
 
