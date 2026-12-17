@@ -194,8 +194,10 @@ class Controles(Painel):
         self.secao(
             ui.ActionRow(
                 botao("voltar", "⏪", "10 s"),
-                botao("pausa", "▶️" if pausado else "⏸️", "Retomar" if pausado else "Pausar", discord.ButtonStyle.primary),
                 botao("avancar", "⏩", "10 s"),
+            ),
+            ui.ActionRow(
+                botao("pausa", "▶️" if pausado else "⏸️", "Retomar" if pausado else "Pausar", discord.ButtonStyle.primary),
                 botao("fila", "📋", "Fila"),
             ),
             ui.ActionRow(

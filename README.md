@@ -1,18 +1,30 @@
-# 🤖 Hoody Bot
+# <img src="bot/images/HoodyAvatar.png" width="44" height="44" alt=""> Hoody Bot
 
-O Hoody é um bot brasileiro para Discord. Com ele, você pode ouvir música com a galera, rolar dados, pedir uma piada e moderar seu servidor.
+**Versão 3.0.0** · 21 comandos para o Discord
 
-**Versão:** `2.5.1`
+O Hoody é um bot brasileiro que ajuda a moderar seu servidor, toca músicas no canal de voz e anima o chat com dados, cara ou coroa e piadas. Você também pode consultar a data, acompanhar o horário de Brasília e conferir a latência do bot.
 
 <p align="center">
-  <img src="bot/images/Banner%26Avatar.png" alt="Banner do Hoody Bot" width="720">
+  <img src="bot/images/HoodyBanner.png" alt="Estrela cadente sobre o horizonte azul do Hoody" width="680">
 </p>
 
 [➕ Adicionar ao Discord](https://discord.com/oauth2/authorize?client_id=1446697773284987015&permissions=268435456&integration_type=0&scope=bot) · [🌐 Site oficial](https://hoodybot.vercel.app) · [🔍 Buscar comandos](https://hoodybot.vercel.app/comandos.html)
 
 ## 📘 Por onde começar
 
-Digite `/help` no Discord para ver os **21 comandos** do Hoody. Toque em **Detalhes** na categoria que quiser consultar. Só você verá as instruções e os exemplos.
+1. Clique em **Adicionar ao Discord** acima, escolha o servidor e confira as permissões.
+2. Digite `/help` no chat e selecione o comando do Hoody.
+3. Toque em **Detalhes** em Moderação, Música, Entretenimento ou Utilidades. Só você verá as instruções e os exemplos da categoria.
+
+## 🌌 O novo site da versão 3.0.0
+
+O Hoody ganhou um novo visual, com capa ao vento e céu estrelado. O site funciona no computador e no celular e respeita a preferência de movimento reduzido do dispositivo.
+
+- [Conheça o Hoody](https://hoodybot.vercel.app/#conheca) e experimente um timeout, role dados, lance a moeda ou consulte o relógio. Na aba **Música**, você pode ouvir três faixas de exemplo e testar o reprodutor.
+- [Abra a central de ajuda](https://hoodybot.vercel.app/#ajuda) para navegar pelas categorias do `/help` e ver o que aparece ao tocar em **Detalhes**.
+- [Explore os 21 comandos](https://hoodybot.vercel.app/comandos.html). Pressione `/` para abrir a busca, digite um nome ou uma palavra como `silenciar` e pressione **Enter**. Cada guia tem instruções, exemplos para copiar, dúvidas frequentes, uma simulação e um link para compartilhar.
+
+As simulações acontecem no navegador. Você pode testar os comandos sem enviar mensagens ao Discord, moderar membros reais ou entrar em um canal de voz. Se abrir um endereço que não existe, a página 404 do Hoody leva você de volta ao início ou ao guia.
 
 ## 🛡️ Moderação
 
@@ -23,24 +35,15 @@ Digite `/help` no Discord para ver os **21 comandos** do Hoody. Toque em **Detal
 | `/kick` | Expulsa o membro sem bani-lo. | `/kick member:@usuário reason:ofensas` |
 | `/timeout` | Aplica um timeout de até 28 dias ou remove um timeout ativo. | `/timeout member:@usuário minutes:10 reason:ofensas` |
 
-Para remover um timeout, use `/timeout member:@usuário minutes:0`.
+Para remover um timeout antes do prazo, defina a duração como zero.
 
-Você precisa ter permissão para realizar a ação. Só você pode confirmar ou cancelar o pedido no painel privado. Se não confirmar em **60 segundos**, o pedido expira.
+```text
+/timeout member:@usuário minutes:0
+```
+
+Você e o Hoody precisam das permissões necessárias para a ação. Confira o usuário, o motivo e, no caso de timeout, a duração. Só você pode confirmar ou cancelar o pedido no painel privado. Ele expira em **60 segundos**.
 
 O campo `reason` é opcional. **Quando o Hoody conclui a ação, ele publica o resultado e o motivo no canal.**
-
-## 🎲 Entretenimento
-
-| Comando | O que faz |
-| --- | --- |
-| `/hoody` | Envia uma saudação com seu nome. |
-| `/coinflip` | Lança a moeda do Hoody. Se aparecer o capuz, deu cara. Se aparecerem as espadas cruzadas, deu coroa. |
-| `/d6` | Rola um dado de 6 lados. |
-| `/d20` | Rola um dado de 20 lados. |
-| `/d100` | Rola um dado de 100 lados. |
-| `/piadas` | **Exclusivo do Hoody** · Conta uma piada aleatória da nossa coleção. |
-
-Use os botões da própria mensagem para jogar de novo ou pedir outra piada. Na moeda e nos dados, o contador de jogadas avança mesmo quando o resultado se repete.
 
 ## 🎧 Música
 
@@ -59,22 +62,45 @@ Escolha **um campo por pedido**.
 | Campo | Quando usar | Exemplo |
 | --- | --- | --- |
 | `song` | Digite o nome da música ou cole o link de um vídeo do YouTube ou de uma faixa do Spotify. | `/music song:nome da música` |
-| `file` | Anexe um arquivo MP3, OGG, WAV, M4A ou FLAC pelo Discord. | `/music file:arquivo de áudio` |
+| `file` | Anexe um arquivo MP3, OGG, WAV, M4A ou FLAC pelo Discord. | `/music file:arquivo.mp3` |
 | `playlist` | Cole o link de uma playlist pública do YouTube ou Spotify. | `/music playlist:link da playlist` |
-
-Toque em **📋 Fila** no painel para consultar as próximas músicas em privado.
 
 O Hoody considera as primeiras **100 músicas de cada playlist**, mantém a ordem e pula as faixas indisponíveis. Para links do Spotify, ele procura o áudio no YouTube pelo título e pelo artista. A versão que você ouve pode ser diferente da original.
 
-## ℹ️ Informações
+### Controles do reprodutor
+
+No mesmo canal de voz do Hoody, acompanhe a posição da faixa e as próximas músicas no painel. Os controles ficam em três linhas.
+
+| Linha | Botões |
+| --- | --- |
+| 1 | ⏪ Voltar 10 segundos · ⏩ Avançar 10 segundos |
+| 2 | ⏸️ Pausar ou ▶️ Retomar · 📋 Fila |
+| 3 | ⏮️ Anterior · 🔂 Repetir · ⏭️ Próxima |
+
+Toque em **Fila** para consultar a lista em privado, com até 25 faixas por página. **Repetir** mantém a faixa atual em reprodução até você desativar a opção.
+
+## 🎲 Entretenimento
+
+| Comando | O que faz |
+| --- | --- |
+| `/hoody` | Envia uma saudação com seu nome e links para o site e os comandos. |
+| `/coinflip` | Lança a moeda do Hoody. Se aparecer o capuz, deu cara. Se aparecerem as espadas cruzadas, deu coroa. |
+| `/d6` | Rola um dado de 6 lados. |
+| `/d20` | Rola um dado de 20 lados. |
+| `/d100` | Rola um dado de 100 lados. |
+| `/piadas` | **Exclusivo do Hoody** · Conta uma piada aleatória da nossa coleção. |
+
+Use os botões da própria mensagem para jogar de novo ou pedir outra piada. Na moeda e nos dados, o contador de jogadas avança mesmo quando o resultado se repete. Com permissão para anexar arquivos, o Hoody mostra a animação e a imagem do resultado. Sem essa permissão, o sorteio continua funcionando em texto.
+
+## 🧰 Utilidades
 
 | Comando | O que faz |
 | --- | --- |
 | `/help` | Abre a lista de comandos por categoria, com instruções e exemplos. |
-| `/site` | Abre um atalho para o site oficial do Hoody. |
+| `/site` | Mostra os atalhos para o site e o guia de comandos. Se o canal permitir anexos, inclui o novo banner. |
 | `/dev` | Mostra quem criou o Hoody e os links do GitHub e do Instagram. |
-| `/servers` | Mostra em quantos servidores o Hoody está presente. |
-| `/info` | Conta uma curiosidade sobre o Hoody. |
+| `/servers` | Mostra em quantos servidores o Hoody está presente e oferece um convite para adicioná-lo a outro servidor. |
+| `/info` | Conta uma curiosidade sobre o Hoody e permite pedir outra na mesma mensagem. |
 | `/ping` | Mostra o tempo de resposta do bot em milissegundos. |
 | `/date` | Mostra a data e o dia da semana no horário de Brasília. |
 | `/time` | Mostra o horário de Brasília e atualiza a mesma mensagem a cada segundo por cinco minutos. |

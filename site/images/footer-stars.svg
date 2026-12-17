@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 610">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#327dff" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#185fee" stop-opacity="0"/>
+    </radialGradient>
+    <g id="star">
+      <circle r="47" fill="url(#halo)"/>
+      <path d="M0-14Q1-2 13 0Q1 2 0 14Q-1 2-13 0Q-1-2 0-14Z"/>
+    </g>
+  </defs>
+  <g fill="#acdfff">
+    <use href="#star" transform="translate(183 258) scale(.84)"/>
+    <use href="#star" transform="translate(498 135) scale(.45)"/>
+    <use href="#star" transform="translate(392 371) scale(.52)"/>
+    <use href="#star" transform="translate(621 74) scale(.5)"/>
+    <use href="#star" transform="translate(984 102) scale(.33)"/>
+    <use href="#star" transform="translate(1184 245) scale(.87)"/>
+    <use href="#star" transform="translate(1502 313) scale(.46)"/>
+    <use href="#star" transform="translate(1095 425) scale(.66)"/>
+  </g>
+  <g fill="#247aff">
+    <use href="#star" transform="translate(69 157) scale(.45)"/>
+    <use href="#star" transform="translate(281 329) scale(1.23)"/>
+    <use href="#star" transform="translate(429 266) scale(.41)"/>
+    <use href="#star" transform="translate(562 400) scale(.68)"/>
+    <use href="#star" transform="translate(1124 339) scale(.5)"/>
+    <use href="#star" transform="translate(1110 142) scale(.52)"/>
+    <use href="#star" transform="translate(1438 178) scale(.92)"/>
+    <use href="#star" transform="translate(1271 327) scale(1.36)"/>
+    <use href="#star" transform="translate(1551 88) scale(.38)"/>
+  </g>
+</svg>

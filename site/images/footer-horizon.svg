@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 310" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="planet" x2="0" y2="1">
+      <stop stop-color="#487aff"/>
+      <stop offset=".12" stop-color="#163cb1"/>
+      <stop offset=".56" stop-color="#071d62"/>
+      <stop offset="1" stop-color="#020613"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#274bff"/>
+      <stop offset=".36" stop-color="#45b5ff"/>
+      <stop offset=".5" stop-color="#e2ffff"/>
+      <stop offset=".64" stop-color="#45b5ff"/>
+      <stop offset="1" stop-color="#274bff"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#1a64ed"/>
+      <stop offset=".62" stop-color="#0b37b4"/>
+      <stop offset="1" stop-color="#091854"/>
+    </linearGradient>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#071746"/>
+      <stop offset="1" stop-color="#020613"/>
+    </linearGradient>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="#020613" stop-opacity="0"/>
+      <stop offset="1" stop-color="#020613"/>
+    </linearGradient>
+  </defs>
+
+  <!-- A thin atmospheric rim continues behind both banks of clouds. -->
+  <path fill="url(#planet)" d="M198 319Q800 31 1402 319Z"/>
+  <path fill="url(#edge)" d="M198 319Q800 24 1402 319Q800 37 198 319Z"/>
+  <path fill="#b1edff" d="M640 183Q800 161 960 183Q800 165 640 183Z"/>
+  <path fill="#388aff" d="M423 243Q522 199 687 182L602 200L643 198L497 232L523 219Z
+    M892 181L988 192L960 193L1089 218L1006 209L1021 216Z"/>
+  <path fill="#0a2b96" d="M524 248L637 212L605 213L715 191L678 204L766 194L753 208L700 218L719 222Z
+    M801 201L846 190L930 199L900 200L1000 228L960 226L1012 248L840 217L866 214Z"/>
+
+  <!-- Two staggered silhouettes with narrow, sky-lit edges. -->
+  <path fill="#0a246f" d="M0 8Q63 12 85 76Q144 69 176 126Q259 109 313 174Q382 139 437 199Q478 186 511 225Q580 212 611 262L0 305Z
+    M1600 47Q1550 25 1495 101Q1423 90 1387 145Q1359 137 1313 167Q1260 122 1200 186Q1130 169 1098 222Q1042 210 993 265L1600 310Z"/>
+  <path fill="#103eb9" d="M0 40Q77 40 83 107Q130 88 168 140Q234 120 282 162Q308 157 336 181Q388 166 421 208Q472 177 499 227L0 285Z
+    M1600 65Q1559 58 1516 101Q1560 93 1577 108Q1496 102 1465 141Q1421 133 1380 172Q1320 155 1292 190Q1251 143 1191 206Q1148 183 1106 234L1600 292Z"/>
+  <path fill="url(#blue)" d="M0 94Q73 77 107 154Q168 128 219 171Q286 157 327 212Q387 186 431 231Q468 203 526 245Q584 223 647 275L0 308Z
+    M1600 120Q1520 104 1475 161Q1427 143 1383 186Q1357 180 1337 193Q1271 169 1216 221Q1143 191 1102 244Q1044 223 969 283L1600 308Z"/>
+  <path fill="#388bff" d="M19 91Q81 92 107 154Q67 107 19 91M115 152Q172 126 219 171Q165 146 115 152
+    M252 169Q307 168 327 212Q289 174 252 169M369 205Q411 205 431 231Q396 211 369 205
+    M1580 117Q1505 113 1475 161Q1525 121 1580 117M1458 157Q1422 143 1383 186Q1428 158 1458 157
+    M1329 191Q1256 172 1216 221Q1277 185 1329 191M1187 211Q1130 206 1102 244Q1155 215 1187 211"/>
+  <path fill="#091e70" d="M0 130Q95 112 126 179Q191 147 243 202Q277 191 325 228Q399 203 451 250Q523 232 560 264Q612 243 696 283V310H0Z
+    M1600 137Q1558 130 1506 179Q1443 162 1397 212Q1342 184 1294 221Q1230 205 1203 244Q1133 219 1084 265Q1024 241 943 284V310H1600Z"/>
+  <path fill="#041143" d="M0 111Q54 135 63 187Q118 165 164 217Q205 201 247 239Q294 221 346 250Q427 213 494 272Q603 239 667 302L0 310Z
+    M1600 169Q1551 157 1511 218Q1461 192 1396 233Q1326 194 1263 255Q1207 218 1146 263Q1063 237 977 294L1600 310Z"/>
+  <path fill="url(#night)" d="M0 175Q70 157 118 235Q183 202 249 271Q315 237 383 285Q461 256 526 295Q636 258 728 302Q804 279 887 301Q965 256 1081 286Q1179 237 1240 278Q1294 232 1358 263Q1405 207 1477 238Q1511 178 1600 195V310H0Z"/>
+  <path fill="url(#fade)" d="M0 216H1600V310H0Z"/>
+</svg>

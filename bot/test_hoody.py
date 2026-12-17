@@ -99,7 +99,7 @@ class Interface(unittest.IsolatedAsyncioTestCase):
         resumo = "\n".join(secao["components"][0]["content"] for secao in secoes)
         self.assertNotIn(".piada", resumo)
         detalhes = []
-        for secao, categoria in zip(secoes, ("Moderação", "Entretenimento", "Música", "Informações")):
+        for secao, categoria in zip(secoes, ("Moderação", "Música", "Entretenimento", "Utilidades")):
             self.assertIn(categoria, secao["components"][0]["content"])
             self.assertEqual(secao["accessory"]["label"], "Detalhes")
             clique = interacao(i.guild, Dados())
@@ -117,9 +117,19 @@ class Interface(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(ajuda.count(f"**/{comando.name}**"), 1)
         self.assertIn("/unban user:", ajuda)
         self.assertIn("/timeout member:@usuário minutes:5 reason:", ajuda)
-        self.assertIn("Para remover um timeout, use `minutes:0`.", ajuda)
+        self.assertIn("Para remover um timeout, use:\n`/timeout member:@usuário minutes:0`", ajuda)
         self.assertIn("**/piadas** · Exclusivo do Hoody", ajuda)
         self.assertNotIn(".piada", ajuda)
+
+    async def test_botao_antigo_de_ajuda_abre_utilidades(self):
+        botao = next(item for item in hoodybot.central_ajuda().walk_children()
+                     if isinstance(item, discord.ui.Button) and item.custom_id == "hoody:ajuda:informacoes")
+        clique = interacao(Dados(), Dados())
+        await botao.callback(clique)
+        resposta = clique.response.send_message.await_args.kwargs
+        self.assertTrue(resposta["ephemeral"])
+        self.assertIn("Utilidades", resposta["view"].cabecalho.content)
+        self.assertIn("**/info**", resposta["view"].cabecalho.content)
 
     async def test_ajuda_music_explica_os_tres_campos_antes_de_leave(self):
         texto = hoodybot.detalhes_ajuda("musica").cabecalho.content
@@ -127,7 +137,7 @@ class Interface(unittest.IsolatedAsyncioTestCase):
         trecho = texto[inicio:texto.index("**/leave**", inicio)]
         self.assertIn("um campo por pedido", trecho)
         self.assertIn("`/music song:nome da música`", trecho)
-        self.assertIn("`/music file:arquivo de áudio`", trecho)
+        self.assertIn("`/music file:arquivo.mp3`", trecho)
         for campo, instrucao in [
             ("song", "nome da música"),
             ("file", "Anexe um arquivo de áudio"),
@@ -218,6 +228,7 @@ class Cartoes(unittest.IsolatedAsyncioTestCase):
         painel = await self.executar("site")
         with handle_message_parameters(**self.i.response.send_message.await_args.kwargs) as params:
             self.assertEqual(params.files[0].filename, "hoody.png")
+            self.assertEqual(params.files[0].fp.read(), (cartoes.IMAGENS / "HoodyBanner.png").read_bytes())
             self.assertIn("attachment://hoody.png", str(painel.to_components()))
         self.assertEqual([b.label for b in painel.caixa.children[-1].children], ["Acessar site", "Ver comandos"])
 
@@ -890,12 +901,13 @@ class Musica(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([p["type"] for p in partes[:3]], [9, 12, 14])
         self.assertEqual(partes[1]["items"][0]["media"]["url"], "attachment://progresso.png")
         self.assertNotIn("%", self.p.painel.cabecalho.content)
-        self.assertEqual([len(r["components"]) for r in partes if r["type"] == 1], [4, 3])
-        self.assertTrue(partes[-1]["components"][0]["disabled"])
-        self.assertEqual([b["label"] for r in partes if r["type"] == 1 for b in r["components"]],
-                         ["10 s", "Pausar", "10 s", "Fila", "Anterior", "Repetir", "Próxima"])
-        pausa = self.p.painel.caixa.children[-2].children[1]
-        await pausa.callback(self.i)
+        linhas = [r["components"] for r in partes if r["type"] == 1]
+        self.assertEqual([[b["label"] for b in linha] for linha in linhas], [
+            ["10 s", "10 s"], ["Pausar", "Fila"], ["Anterior", "Repetir", "Próxima"]
+        ])
+        self.assertEqual([b["emoji"]["name"] for b in linhas[0]], ["⏪", "⏩"])
+        self.assertTrue(linhas[2][0]["disabled"])
+        await self.p.painel.botoes["pausa"].callback(self.i)
         self.voz.pause.assert_called_once()
         self.p.mensagem.edit.assert_awaited_once()
 
@@ -914,8 +926,8 @@ class Musica(unittest.IsolatedAsyncioTestCase):
 
     async def test_saltos_editam_posicao_sem_mensagem_extra(self):
         self.p.audio.posicao = 56
-        for indice, posicao, segundos in [(2, "1:06", 66), (0, "0:56", 56)]:
-            botao = self.p.painel.caixa.children[-2].children[indice]
+        for acao, posicao, segundos in [("avancar", "1:06", 66), ("voltar", "0:56", 56)]:
+            botao = self.p.painel.botoes[acao]
             await botao.callback(self.i)
             painel = self.p.mensagem.edit.await_args.kwargs["view"]
             self.assertIn(f"Duração **3:00** · Posição **{posicao}**", painel.cabecalho.content)
@@ -1038,7 +1050,7 @@ class Musica(unittest.IsolatedAsyncioTestCase):
     async def test_botao_fila_mostra_todas_em_privado(self):
         for n in range(3, 27):
             self.p.fila.append(Faixa(f"Faixa {n}", "audio", 2))
-        botao = self.p.painel.caixa.children[-2].children[3]
+        botao = self.p.painel.botoes["fila"]
         self.assertEqual(botao.label, "Fila")
         await botao.callback(self.i)
         resposta = self.i.followup.send.await_args.kwargs
@@ -1055,7 +1067,7 @@ class Musica(unittest.IsolatedAsyncioTestCase):
 
     async def test_outro_canal(self):
         self.i.user.voice.channel = Mock(spec=discord.VoiceChannel)
-        await self.p.painel.caixa.children[-2].children[1].callback(self.i)
+        await self.p.painel.botoes["pausa"].callback(self.i)
         self.voz.pause.assert_not_called()
         self.i.response.send_message.assert_awaited_once()
 

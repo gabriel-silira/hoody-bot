@@ -1,0 +1,32 @@
+/* Keep the illustration and its detail layers in the same 2:1 coordinates.
+   On upright screens the scene shows just the right half. */
+.scene {
+  overflow: clip;
+}
+
+.cartoon-art {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  aspect-ratio: 2;
+}
+
+.cartoon-art canvas {
+  position: absolute;
+  pointer-events: none;
+  contain: strict;
+}
+
+/* Blend the two printed streaks into the night sky while the live ones fly. */
+.shooting-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 18% 41.44% at 49% 2.96%, #01051b 90%, transparent);
+}
+
+.shooting-stars .streak {
+  opacity: 0;
+  transform-origin: 86.6667% 50%;
+}

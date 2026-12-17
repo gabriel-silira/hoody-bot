@@ -5,154 +5,317 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description"
-        content="Conheça o Hoody Bot: comandos de moderação, música, entretenimento e utilidades para servidores do Discord.">
-    <meta name="theme-color" content="#050b18">
-    <title>Hoody Bot — Moderação e entretenimento no Discord</title>
+        content="Conheça o HoodyBot e seus comandos de moderação, música, entretenimento e utilidades para servidores do Discord.">
+    <meta name="theme-color" content="#020613">
+    <title>HoodyBot — Moderação e entretenimento no Discord</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Sora:wght@400;500;600&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style/style.css">
-    <link rel="stylesheet" href="style/responsive.css">
-    <script src="script/script.js" defer></script>
-    <link rel="icon" type="image/png" href="images/Avatar.png">
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="style/style.css?v=5">
+    <link rel="stylesheet" href="style/responsive.css?v=7">
+    <link rel="stylesheet" href="style/home.css?v=14">
+    <link rel="stylesheet" href="style/cartoon.css?v=2">
+    <link rel="stylesheet" href="style/showcase.css?v=8">
+    <link rel="stylesheet" href="style/footer.css?v=5">
+    <script type="module" src="script/showcase.js?v=9"></script>
+    <script src="script/script.js?v=6" defer></script>
+    <script type="module" src="script/cartoon.js?v=4"></script>
+    <link rel="icon" type="image/webp" href="images/hoody-logo.webp?v=2">
 </head>
 
 <body class="home-page no-js">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <section class="hero-section" id="home">
-        <header class="site-header">
-            <div class="header-container">
-                <a class="brand" href="index.html" aria-label="Hoody Bot — página inicial">
-                    <span class="brand-primary">Hoody</span>
-                    <span class="brand-secondary">Bot</span>
-                </a>
+    <main>
+        <section class="hero-section" id="home" aria-labelledby="hero-title">
+            <div class="hero-art">
+                <div class="scene">
+                    <div class="cartoon-art">
+                        <img src="images/hoody-cartoon.webp" width="1774" height="887" fetchpriority="high"
+                            alt="Hoody em estilo cartoon, de capuz azul e olhos estrelados, diante de um planeta.">
+                    </div>
+                </div>
+            </div>
+            <header class="site-header">
+                <div class="header-container">
+                    <a class="brand" href="index.html" aria-label="HoodyBot — página inicial">
+                        <img src="images/hoody-logo.webp?v=2" width="64" height="64" alt="">HoodyBot
+                    </a>
 
-                <nav class="desktop-nav" aria-label="Navegação principal">
-                    <a href="index.html" aria-current="page">Home</a>
-                    <a href="comandos.html">Comandos</a>
-                    <a href="https://discord.gg/m5nX4g4tAV" target="_blank" rel="noopener noreferrer">Discord</a>
-                    <a href="https://wa.me/19996587333" target="_blank" rel="noopener noreferrer">Contato</a>
-                    <a href="https://github.com/gabriel-silira/hoody-bot" target="_blank"
-                        rel="noopener noreferrer">Código</a>
-                </nav>
-
-                <div class="mobile-nav">
-                    <button class="menu-button" type="button" aria-label="Abrir menu" aria-expanded="false"
-                        aria-controls="mobile-menu">
-                        <span aria-hidden="true"></span>
-                        <span aria-hidden="true"></span>
-                        <span aria-hidden="true"></span>
-                    </button>
-                    <nav class="mobile-menu" id="mobile-menu" aria-label="Navegação móvel">
-                        <a href="index.html" aria-current="page">Home</a>
+                    <nav class="desktop-nav" aria-label="Navegação principal">
+                        <a href="#home" aria-current="page">Início</a>
                         <a href="comandos.html">Comandos</a>
-                        <a href="https://discord.gg/m5nX4g4tAV" target="_blank" rel="noopener noreferrer">Discord</a>
-                        <a href="https://wa.me/19996587333" target="_blank" rel="noopener noreferrer">Contato</a>
-                        <a href="https://github.com/gabriel-silira/hoody-bot" target="_blank"
-                            rel="noopener noreferrer">Código</a>
                     </nav>
-                </div>
-            </div>
-        </header>
+                    <a class="source-link" href="https://github.com/gabriel-silira/hoody-bot" target="_blank"
+                        rel="noopener noreferrer">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/>
+                        </svg>
+                        Código
+                    </a>
 
-        <main id="conteudo">
-            <div class="hero-container">
-                <div class="hero-avatar">
-                    <img src="images/Avatar.png" width="1024" height="1024"
-                        alt="Símbolo do Discord usando capuz e espadas em tons de azul" fetchpriority="high"
-                        decoding="async">
-                </div>
-
-                <div class="hero-content">
-                    <h1>Hoody Bot</h1>
-                    <p>Moderação, música, entretenimento e utilidades para deixar seu servidor mais organizado e participativo.
-                    </p>
-                    <div class="hero-actions">
-                        <a class="button button-primary"
-                            href="https://discord.com/oauth2/authorize?client_id=1446697773284987015&amp;permissions=268435456&amp;integration_type=0&amp;scope=bot"
-                            target="_blank" rel="noopener noreferrer">Adicionar ao Discord</a>
-                        <a class="button button-secondary" href="comandos.html">Explorar comandos</a>
+                    <div class="mobile-nav">
+                        <button class="menu-button" type="button" aria-label="Abrir menu" aria-expanded="false"
+                            aria-controls="mobile-menu">
+                            <span aria-hidden="true"></span>
+                            <span aria-hidden="true"></span>
+                            <span aria-hidden="true"></span>
+                        </button>
+                        <nav class="mobile-menu" id="mobile-menu" aria-label="Navegação móvel">
+                            <a href="#home" aria-current="page">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                                    <path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-5v-7h-4v7H5a2 2 0 0 1-2-2Z"/>
+                                </svg>
+                                Início
+                            </a>
+                            <a href="comandos.html">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                                    <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/>
+                                </svg>
+                                Comandos
+                            </a>
+                            <a href="https://github.com/gabriel-silira/hoody-bot" target="_blank"
+                                rel="noopener noreferrer">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                                    <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/>
+                                </svg>
+                                Código
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                                    <path d="M6 18 18 6M6 6h12v12"/>
+                                </svg>
+                            </a>
+                        </nav>
                     </div>
                 </div>
-            </div>
-        </main>
-    </section>
+            </header>
 
-    <section class="trust-section" aria-labelledby="trust-title">
-        <div class="trust-container">
-            <div class="trust-copy">
-                <h2 id="trust-title">Veja o que acontece antes de adicionar</h2>
-                <p>O Discord mostra as permissões solicitadas antes da confirmação. Os comandos de moderação só
-                    funcionam para membros autorizados e quando o cargo do Hoody tem acesso suficiente.</p>
-                <ul class="trust-points">
-                    <li><strong>21 comandos</strong> organizados entre moderação, música, entretenimento e informações.</li>
-                    <li><strong>Comandos de barra</strong> com opções visíveis dentro do próprio Discord.</li>
-                    <li><strong>Respostas claras</strong> com resultado, duração e motivo quando necessário.</li>
-                </ul>
-                <a class="text-link" href="comandos.html">Ver todos os comandos e exemplos</a>
+            <div class="hero-container" id="conteudo" tabindex="-1">
+                <div class="eyebrow">Bot brasileiro para Discord</div>
+                <h1 id="hero-title">Seu servidor.<br><span>Sob proteção.</span></h1>
+                <p>O Hoody modera o chat, toca suas playlists e anima a galera com jogos e piadas.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary"
+                        href="https://discord.com/oauth2/authorize?client_id=1446697773284987015&amp;permissions=268435456&amp;integration_type=0&amp;scope=bot"
+                        target="_blank" rel="noopener noreferrer">
+                        <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M20 4.6Q17.8 3.6 15.2 3L14.5 4.5Q12 4.1 9.5 4.5L8.8 3Q6.2 3.6 4 4.6Q.1 10.6.5 17.7Q3 19.9 7.1 21L8.4 18.9L6.2 17.8L6.8 17.3Q12 19.7 17.2 17.3L17.8 17.8L15.6 18.9L16.9 21Q21 19.9 23.5 17.7Q23.9 10.6 20 4.6ZM10.3 12.7a2.1 2.5 0 1 1-4.2 0 2.1 2.5 0 1 1 4.2 0Zm7.6 0a2.1 2.5 0 1 1-4.2 0 2.1 2.5 0 1 1 4.2 0Z"/>
+                        </svg>
+                        Adicionar ao Discord
+                    </a>
+                    <a class="button button-secondary" href="comandos.html">Explorar comandos
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 12h18m-7-7 7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
             </div>
+            <a class="discover" href="#conheca">Conheça o Hoody
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m5 9 7 7 7-7"/>
+                </svg>
+            </a>
+        </section>
 
-            <div class="discord-preview" aria-label="Exemplo de resposta do comando timeout">
-                <div class="preview-header">
-                    <img src="images/Avatar.png" width="48" height="48" alt="" loading="lazy" decoding="async">
-                    <div>
-                        <strong>Hoody</strong>
-                        <span class="bot-badge">BOT</span>
-                        <p>agora</p>
+        <section class="showcase" id="conheca" aria-labelledby="showcase-title">
+            <div class="showcase-inner">
+                <h2 id="showcase-title">Conheça o <span>Hoody</span></h2>
+                <div class="feature-tabs" role="tablist" aria-label="Recursos do Hoody" hidden>
+                    <button type="button" role="tab" id="tab-mod" aria-controls="demo-mod" aria-selected="true">Moderação</button>
+                    <button type="button" role="tab" id="tab-music" title="Ao selecionar Música, o áudio começa a tocar" aria-controls="demo-music" aria-selected="false" tabindex="-1">Música</button>
+                    <button type="button" role="tab" id="tab-fun" aria-controls="demo-fun" aria-selected="false" tabindex="-1">Entretenimento</button>
+                    <button type="button" role="tab" id="tab-tools" aria-controls="demo-tools" aria-selected="false" tabindex="-1">Utilidades</button>
+                </div>
+                <div class="feature-panel" id="demo-mod">
+                    <div class="feature-copy">
+                        <h3>Você decide.<br>O Hoody aplica.</h3>
+                        <p>Spam no chat? Use <code>/timeout</code> e confira o membro, a duração e o motivo antes de confirmar.</p>
+                        <a href="comandos.html#moderacao">Ver comandos de moderação <span aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="demo-preview">
+                        <div class="demo-chat">
+                            <div class="demo-channel"><strong>geral</strong><span>Simulação</span></div>
+                            <p class="demo-request">Você usou <code>/timeout</code></p>
+                            <div class="demo-author"><img src="images/hoody-perfil.webp?v=2" alt="" width="40" height="40" loading="lazy">Hoody <span>APP</span> <time></time></div>
+                            <div class="demo-response" data-color="amber">
+                                <div role="status">
+                                    <h4>Aplicar timeout?</h4>
+                                    <p><strong>Membro</strong> · <span class="mention">@Léo</span> (123456789012345678)<br>
+                                        <strong>Duração</strong> · 10 min<br>
+                                        <strong>Motivo</strong> · Spam no chat</p>
+                                    <p data-cancelled hidden>Nenhuma ação foi aplicada.</p>
+                                </div>
+                                <small class="demo-note">Só você pode confirmar. Este pedido expira em 60 segundos.</small>
+                                <div class="demo-controls">
+                                    <button type="button" data-action="confirm">Aplicar timeout</button>
+                                    <button type="button" data-action="cancel">Cancelar</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="command-options" hidden>
+                            <button type="button" data-action="reset"><span aria-hidden="true">↻</span> <span>Simular novamente</span></button>
+                        </div>
                     </div>
                 </div>
-                <p class="preview-command"><span>Você executou</span> /timeout member:@membro minutes:10 reason:ofensas</p>
-                <div class="preview-response">
-                    <strong>Timeout aplicado</strong>
-                    <p>O membro recebeu um timeout de 10 minutos.</p>
-                    <dl>
-                        <div>
-                            <dt>Duração</dt>
-                            <dd>10 minutos</dd>
+                <div class="feature-panel" id="demo-music">
+                    <div class="feature-copy">
+                        <h3>O som é<br>por sua conta.</h3>
+                        <p>Peça uma faixa com <code>/music</code>. Quem está no canal de voz pode pausar, retomar ou pular a música.</p>
+                        <a href="comandos.html#musica">Ver comandos de música <span aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="demo-preview">
+                        <div class="demo-chat">
+                            <div class="demo-channel"><strong>música</strong><span>Simulação</span></div>
+                            <p class="demo-request">Você usou <code>/music</code></p>
+                            <div class="demo-author"><img src="images/hoody-perfil.webp?v=2" alt="" width="40" height="40" loading="lazy">Hoody <span>APP</span> <time></time></div>
+                            <div class="demo-response">
+                                <div role="status">
+                                    <h4>🎧 Tocando agora</h4>
+                                    <p><strong data-track>Steller Dreams</strong> · <span data-artist>Synth-thetic</span><br>Pedido por <span class="mention">@Você</span> · <span class="mention">🔊 Geral</span></p>
+                                </div>
+                                <div class="demo-position">Duração <strong data-duration>2:33</strong> · Posição <strong data-elapsed>0:00</strong></div>
+                                <progress max="153" value="0" aria-label="Progresso da faixa"></progress>
+                                <div class="demo-queue"><strong>A seguir · 2</strong><ol><li>Exploration Theme</li><li>Our Expanse</li></ol></div>
+                                <div class="demo-controls">
+                                    <button type="button" data-action="rewind" aria-label="Voltar 10 segundos">⏪ 10 s</button>
+                                    <button type="button" data-action="pause">⏸️ Pausar</button>
+                                    <button type="button" data-action="forward" aria-label="Avançar 10 segundos">⏩ 10 s</button>
+                                    <button type="button" data-action="queue" aria-expanded="false">📋 Fila</button>
+                                    <button type="button" data-action="previous" disabled>⏮️ Anterior</button>
+                                    <button type="button" data-action="loop" aria-pressed="false">🔂 Repetir</button>
+                                    <button type="button" data-action="next">⏭️ Próxima</button>
+                                </div>
+                                <div class="queue-detail" hidden></div>
+                            </div>
                         </div>
-                        <div>
-                            <dt>Motivo</dt>
-                            <dd>ofensas</dd>
-                        </div>
-                    </dl>
+                        <audio preload="none"></audio>
+                        <p class="audio-message" role="status" hidden></p>
+                    </div>
                 </div>
+                <div class="feature-panel" id="demo-fun">
+                    <div class="feature-copy">
+                        <h3>É a sua vez <br>de jogar.</h3>
+                        <p>Escolha um dado ou tire cara ou coroa pra decidir quem começa a partida.</p>
+                        <div class="command-options" role="group" aria-label="Escolha um comando" hidden>
+                            <button type="button" aria-pressed="false" data-game="d6">/d6</button>
+                            <button type="button" aria-pressed="true" data-game="d20">/d20</button>
+                            <button type="button" aria-pressed="false" data-game="d100">/d100</button>
+                            <button type="button" aria-pressed="false" data-game="coinflip">/coinflip</button>
+                        </div>
+                        <a href="comandos.html#entretenimento">Ver comandos de entretenimento <span aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="demo-chat">
+                        <div class="demo-channel"><strong>mesa-de-rpg</strong><span>Simulação</span></div>
+                        <p class="demo-request">Você usou <code>/d20</code></p>
+                        <div class="demo-author"><img src="images/hoody-perfil.webp?v=2" alt="" width="40" height="40" loading="lazy">Hoody <span>APP</span> <time></time></div>
+                        <div class="demo-response">
+                            <h4>🎲 Dado de 20 lados</h4>
+                            <small>Jogada nº <span data-count>1</span></small>
+                            <div class="demo-gallery">
+                                <canvas width="720" height="360" aria-hidden="true" hidden></canvas>
+                                <strong role="status" data-roll>14</strong>
+                            </div>
+                            <div class="demo-controls">
+                                <button type="button" data-action="roll">🎲 Rolar novamente</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-panel" id="demo-tools">
+                    <div class="feature-copy">
+                        <h3>Todo mundo<br>no mesmo horário.</h3>
+                        <p>Vai marcar uma partida? Use <code>/time</code> para ver a hora de Brasília no chat e <code>/date</code> para conferir o dia.</p>
+                        <a href="comandos.html#utilidades">Ver todas as utilidades <span aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="demo-preview">
+                        <div class="demo-chat">
+                            <div class="demo-channel"><strong>eventos</strong><span>Simulação</span></div>
+                            <p class="demo-request">Você usou <code>/time</code></p>
+                            <div class="demo-author"><img src="images/hoody-perfil.webp?v=2" alt="" width="40" height="40" loading="lazy">Hoody <span>APP</span> <time></time></div>
+                            <div class="demo-response" data-color="green">
+                                <h4>Exemplo de horário</h4>
+                                <strong class="demo-value" data-clock>20:00:00</strong>
+                                <p>🇧🇷 Horário de Brasília</p>
+                                <small>🟢 Ao vivo por 5 minutos</small>
+                            </div>
+                        </div>
+                        <div class="command-options" hidden>
+                            <button type="button" data-action="clock"><span aria-hidden="true">⇄</span> <span>Ver data</span></button>
+                        </div>
+                    </div>
+                </div>
+                <section class="help-callout" id="ajuda" aria-labelledby="help-title">
+                    <div class="feature-copy">
+                        <h3 id="help-title">Precisa de ajuda?<br>Digite <code>/help</code></h3>
+                        <p>No chat do Discord, use <code>/help</code> para ver os comandos do Hoody.
+                            Experimente aqui. Clique em <strong>Detalhes</strong> para ver a resposta que só você recebe.</p>
+                        <a class="all-commands" href="comandos.html">Explorar os 21 comandos <span aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="demo-chat">
+                        <div class="demo-channel"><strong>geral</strong><span>Simulação</span></div>
+                        <p class="demo-request">Você usou <code>/help</code></p>
+                        <div class="demo-author"><img src="images/hoody-perfil.webp?v=2" alt="" width="40" height="40" loading="lazy">Hoody <span>APP</span> <time></time></div>
+                        <div class="demo-response" data-help>
+                            <h4>📘 Central de ajuda</h4>
+                            <p>Consulte os 21 comandos por categoria no <a href="comandos.html">guia de comandos</a>.</p>
+                        </div>
+                    </div>
+                </section>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" id="rodape">
+        <section class="footer-invite" aria-labelledby="invite-title">
+            <div class="footer-stars" aria-hidden="true">
+                <div class="footer-constellation"></div>
+            </div>
+            <h2 id="invite-title">Leve o Hoody<br><span>para o seu servidor.</span></h2>
+            <p>Escolha o servidor e revise as permissões no Discord.</p>
+            <a class="button button-primary footer-invite-button"
+                href="https://discord.com/oauth2/authorize?client_id=1446697773284987015&amp;permissions=268435456&amp;integration_type=0&amp;scope=bot"
+                target="_blank" rel="noopener noreferrer">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M20 4.6Q17.8 3.6 15.2 3L14.5 4.5Q12 4.1 9.5 4.5L8.8 3Q6.2 3.6 4 4.6Q.1 10.6.5 17.7Q3 19.9 7.1 21L8.4 18.9L6.2 17.8L6.8 17.3Q12 19.7 17.2 17.3L17.8 17.8L15.6 18.9L16.9 21Q21 19.9 23.5 17.7Q23.9 10.6 20 4.6ZM10.3 12.7a2.1 2.5 0 1 1-4.2 0 2.1 2.5 0 1 1 4.2 0Zm7.6 0a2.1 2.5 0 1 1-4.2 0 2.1 2.5 0 1 1 4.2 0Z"/>
+                </svg>
+                Adicionar ao Discord
+            </a>
+        </section>
+
         <div class="footer-content">
-            <div class="footer-brand">
-                <a class="brand" href="index.html" aria-label="Hoody Bot — página inicial">
-                    <span class="brand-primary">Hoody</span>
-                    <span class="brand-secondary">Bot</span>
-                </a>
-                <p>Moderação e entretenimento para deixar seu servidor mais completo.</p>
-            </div>
-
+            <a class="footer-brand" href="#home" aria-label="HoodyBot — página inicial">
+                <img src="images/hoody-logo.webp?v=2" loading="lazy" width="48" height="48" alt="">HoodyBot
+            </a>
             <nav class="footer-nav" aria-label="Navegação do rodapé">
-                <h2>Explorar</h2>
-                <a href="index.html">Início</a>
+                <a href="#home">Início</a>
+                <a href="#conheca">Conheça o Hoody</a>
                 <a href="comandos.html">Comandos</a>
-                <a href="https://discord.gg/m5nX4g4tAV" target="_blank" rel="noopener noreferrer">Discord</a>
+                <a href="#ajuda">Central de ajuda</a>
             </nav>
-
-            <div class="footer-connect">
-                <h2>Na órbita</h2>
-                <p>Quer levar o Hoody para o seu servidor?</p>
-                <a class="button button-primary footer-cta"
-                    href="https://discord.com/oauth2/authorize?client_id=1446697773284987015&amp;permissions=268435456&amp;integration_type=0&amp;scope=bot"
-                    target="_blank" rel="noopener noreferrer">Adicionar ao Discord</a>
-            </div>
+            <a class="footer-top" href="#home" aria-label="Voltar ao topo" title="Voltar ao topo">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20V4m-7 7 7-7 7 7"/>
+                </svg>
+            </a>
         </div>
-
         <div class="footer-bottom">
-            <span>&copy; <span data-current-year>2026</span> Hoody Bot</span>
-            <a href="https://github.com/gabriel-silira/hoody-bot" target="_blank" rel="noopener noreferrer">Código
-                aberto no GitHub</a>
+            <span>&copy; <span data-current-year>2026</span> HoodyBot</span>
+            <a href="https://github.com/gabriel-silira/hoody-bot" target="_blank" rel="noopener noreferrer">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/>
+                </svg>
+                Código no GitHub <span aria-hidden="true">↗</span>
+            </a>
         </div>
     </footer>
 </body>

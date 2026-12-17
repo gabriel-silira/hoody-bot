@@ -62,7 +62,7 @@ async def enviar_site(interacao):
     painel = Painel("🌐 Site oficial do Hoody", "Conheça o Hoody e descubra o que ele pode fazer no seu servidor.")
     anexos = {}
     if interacao.app_permissions.attach_files:
-        anexos["file"] = discord.File(IMAGENS / "Banner&Avatar.png", filename="hoody.png")
+        anexos["file"] = discord.File(IMAGENS / "HoodyBanner.png", filename="hoody.png")
         painel.caixa.add_item(ui.MediaGallery().add_item(media="attachment://hoody.png", description="Banner do Hoody"))
     painel.secao(ui.ActionRow(link("Acessar site", "🌐", SITE), link("Ver comandos", "📘", SITE + "comandos.html")))
     await interacao.response.send_message(view=painel, allowed_mentions=SEM_MENCOES, **anexos)

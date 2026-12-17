@@ -111,9 +111,9 @@ async def hora(interact: discord.Interaction):
 
 CATEGORIAS_AJUDA = {
     "moderacao": ("🛡️ Moderação", ("ban", "unban", "kick", "timeout")),
-    "entretenimento": ("🎲 Entretenimento", ("hoody", "coinflip", "d6", "d20", "d100", "piadas")),
     "musica": ("🎧 Música", ("join", "music", "leave")),
-    "informacoes": ("ℹ️ Informações", ("help", "site", "dev", "servers", "info", "ping", "date", "time")),
+    "entretenimento": ("🎲 Entretenimento", ("hoody", "coinflip", "d6", "d20", "d100", "piadas")),
+    "utilidades": ("🧰 Utilidades", ("help", "site", "dev", "servers", "info", "ping", "date", "time")),
 }
 
 EXEMPLOS_AJUDA = {
@@ -126,7 +126,7 @@ EXEMPLOS_AJUDA = {
         "**`song`** · Digite o nome da música ou cole o link de um vídeo do YouTube ou de uma faixa do Spotify.\n"
         "`/music song:nome da música`\n\n"
         "**`file`** · Anexe um arquivo de áudio em MP3, OGG, WAV, M4A ou FLAC pelo Discord.\n"
-        "`/music file:arquivo de áudio`\n\n"
+        "`/music file:arquivo.mp3`\n\n"
         "**`playlist`** · Cole o link de uma lista pública do YouTube ou Spotify. "
         "O Hoody considera as primeiras 100 músicas.\n"
         "`/music playlist:<link da playlist>`"
@@ -136,7 +136,8 @@ EXEMPLOS_AJUDA = {
 DICAS_AJUDA = {
     "moderacao": (
         "Você tem 60 segundos para confirmar ou cancelar no painel privado.\n"
-        "Para remover um timeout, use `minutes:0`."
+        "Para remover um timeout, use:\n"
+        "`/timeout member:@usuário minutes:0`"
     ),
     "musica": (
         "O áudio das faixas do Spotify vem do YouTube.\n\n"
@@ -167,7 +168,9 @@ def central_ajuda(*, timeout=None):
                     f"**{total} comandos** · Toque em **Detalhes** para ver as instruções em privado.",
                     timeout=timeout)
     for categoria, (titulo, nomes) in CATEGORIAS_AJUDA.items():
-        botao = discord.ui.Button(label="Detalhes", custom_id=f"hoody:ajuda:{categoria}")
+        # O Discord guarda este identificador nos botões de mensagens já enviadas.
+        id_botao = "informacoes" if categoria == "utilidades" else categoria
+        botao = discord.ui.Button(label="Detalhes", custom_id=f"hoody:ajuda:{id_botao}")
 
         async def abrir(clique, chave=categoria):
             await clique.response.send_message(view=detalhes_ajuda(chave), ephemeral=True,

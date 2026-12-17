@@ -1,0 +1,110 @@
+.lost-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background:
+    radial-gradient(ellipse 40% 32% at 50% 42%, #0b308c88, transparent),
+    radial-gradient(ellipse 70% 34% at 50% 98%, #0c358e, transparent),
+    var(--color-bg);
+}
+
+.lost-page::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: min(38svh, 27vw);
+  background: url("../images/footer-horizon.svg") center bottom / 100% 100% no-repeat;
+}
+
+.lost-page .footer-stars {
+  --constellation: none;
+  overflow: clip;
+  mask-image: linear-gradient(transparent, black 12%, black 76%, transparent 96%);
+}
+
+.lost-page .footer-constellation {
+  top: 30%;
+  background: var(--stars) center / contain no-repeat;
+  mask-image: radial-gradient(ellipse 35% 35% at 50% 76%, transparent 55%, black);
+}
+
+.lost-page main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 4vw calc(clamp(64px, 17svh, 210px) + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.lost-signal {
+  width: min(100%, 76svh, 740px);
+  height: auto;
+  filter: drop-shadow(0 0 24px #275bff48);
+}
+
+.lost-page h1 {
+  margin: clamp(14px, 2.7svh, 32px) 0 0;
+  font-size: clamp(2rem, min(5vw, 7svh), 4rem);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.error-code {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.lost-page p {
+  margin: 16px 0 0;
+  color: var(--color-text-muted);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  text-wrap: balance;
+}
+
+.lost-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: clamp(22px, 4svh, 38px);
+}
+
+@media (min-width: 501px) and (max-width: 640px) {
+  .lost-actions .button { width: auto; }
+}
+
+@media (max-width: 500px) {
+  .lost-page::after {
+    height: min(26svh, 56vw);
+    background-size: 157% 100%;
+  }
+  .lost-page main { padding-bottom: calc(max(68px, 13svh) + env(safe-area-inset-bottom)); }
+  .lost-signal { width: min(100%, 64svh); }
+  .lost-page h1 { font-size: clamp(2rem, 9vw, 2.65rem); }
+  .lost-page h1 span:last-child { display: block; }
+  .lost-page p { max-width: 29ch; }
+  .lost-actions {
+    width: min(90%, 330px);
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lost-actions .button { min-height: 50px; font-size: .9rem; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .lost-page::after { height: 25svh; }
+  .lost-page main { padding-block: 8px 32px; }
+  .lost-signal { width: 57svh; }
+  .lost-page h1 { margin-top: 8px; font-size: 1.8rem; }
+  .lost-page h1 span:last-child { display: inline; }
+  .lost-page p { margin-top: 6px; max-width: none; }
+  .lost-actions { flex-direction: row; width: auto; margin-top: 14px; }
+  .lost-actions .button { width: auto; min-height: 44px; padding: 10px 14px; }
+}
